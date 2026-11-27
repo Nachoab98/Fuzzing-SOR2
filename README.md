@@ -19,10 +19,11 @@ Dentro del contenedor:
 bash scripts/build.sh
 python3 scripts/probe_activity1.py
 python3 scripts/classify_existing_payloads.py
-python3 scripts/baseline_radamsa.py --executions 1000 --seed 20261026
-python3 scripts/train_classifier.py
+python3 scripts/baseline_radamsa.py --executions 1000 --seed 410100 --seeds-dir seeds/training
+python3 scripts/train_classifier.py --campaign-csv experiment/radamsa_baseline/campaign_410100.csv --output-dir models/training_campaign
 python3 scripts/ml_selector.py --candidates 2000 --execute 1000
-python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2000
+python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2000 --base-seed 500000 --seed-dir seeds/testing --model models/training_campaign/random_forest.joblib
+python3 scripts/summarize_comparison.py
 ```
 
 ## Archivos principales
@@ -43,6 +44,6 @@ python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2
 
 Solamente `memory_error_confirmed` se considera positivo y requiere un reporte ASan. Timeouts, terminaciones anormales sin confirmar y problemas del entorno no se etiquetan como fallos de memoria.
 
-## Resultados pendientes
+## Estado de resultados
 
-Las campañas finales de 1.000 ejecuciones y cinco repeticiones por estrategia deben ejecutarse y conservarse antes de informar resultados definitivos.
+Las campañas finales 500100–500500 contienen 1.000 ejecuciones registradas para B0 y M1. `experiment/comparison/campaign_table.csv` contiene la tabla por campaña, `aggregate.json` contiene los promedios y `comparison_plot.png` contiene el gráfico. `experiment/coverage/coverage_summary.csv` contiene las diez mediciones lcov finales.

@@ -29,3 +29,23 @@ Los resultados muestran que M1 encontró más entradas ASan en estas campañas p
 ## Limitación pendiente
 
 El presupuesto obligatorio final todavía debe ejecutarse con 1.000 ejecuciones por campaña y al menos cinco campañas independientes por estrategia.
+
+## Experimento final independiente
+
+Las campañas 500100–500500 fueron ejecutadas con corpus `seeds/testing/` y modelo Random Forest entrenado sobre `campaign_410100.csv`.
+
+Promedio de cinco campañas:
+
+- B0: 348.4 fallos ASan confirmados por campaña.
+- M1: 717.4 fallos ASan confirmados por campaña.
+- B0: 484.30 segundos promedio.
+- M1: 665.78 segundos totales promedio, incluyendo generación e inferencia.
+- B0: 2.4107 ejecuciones objetivo por segundo promedio.
+- M1: 2.5684 ejecuciones objetivo por segundo promedio durante ejecución.
+- Primer fallo M1: promedio 0.0746 segundos desde el inicio de ejecución seleccionada.
+
+En todas las campañas se encontraron dos firmas ASan distintas. Los timeouts y problemas de entorno no se interpretan como fallos de memoria.
+
+## Cobertura final
+
+Las cinco campañas B0 y las cinco M1 alcanzaron 80.0% de líneas ejecutadas y 100.0% de funciones en todas las mediciones. El resultado no muestra diferencia de cobertura aun cuando M1 confirmó más fallos ASan en promedio.

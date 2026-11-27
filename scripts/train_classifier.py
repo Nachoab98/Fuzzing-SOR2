@@ -75,7 +75,12 @@ def load_campaign_csv(csv_path):
         payload_path = ROOT / str(record["payload_file"])
         payload = payload_path.read_bytes() if payload_path.exists() else b""
         source_seed = str(record["source_seed"])
-        seed_size = len(source_seed.encode("utf-8"))
+        seed_size = 0
+        for seed_candidate in ROOT.glob("seeds/**/" + source_seed):
+            seed_size = len(seed_candidate.read_bytes())
+            break
+        if seed_size == 0:
+            seed_size = len(source_seed.encode("utf-8"))
         row = extract_features(payload, seed_size=seed_size)
         row["label"] = 1 if record["category"] == "memory_error_confirmed" else 0
         row["family"] = f"{record['campaign_seed']}:{record['source_seed']}"

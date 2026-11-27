@@ -33,6 +33,15 @@ Dentro del contenedor Linux:
 - Una entrada de 58 caracteres fue rechazada porque requería 93 bytes y el buffer dispone de 50.
 - La ejecución rechazada terminó con código 1 y no produjo ASan.
 
+## Evidencia GDB
+
+Se conservaron dos trazas:
+
+- `experiment/gdb_insert_asan.txt`: AddressSanitizer confirmó `stack-buffer-overflow` en `sprintf` y señaló `query_buffer`.
+- `experiment/gdb_insert_normal.txt`: el binario normal terminó por SIGABRT y mostró el backtrace `_sprintf_chk` → `insert_record` → `main`.
+
+El comando batch quedó registrado en `experiment/gdb_normal_commands.txt` y el comando ASan en `experiment/gdb_commands.txt`.
+
 ## Protecciones y conceptos
 
 - ASLR modifica ubicaciones de memoria, pero no impide esta escritura incorrecta.

@@ -1,0 +1,5 @@
+set pagination off
+file /workspace/target/insert_asan
+set args AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+run
+bt

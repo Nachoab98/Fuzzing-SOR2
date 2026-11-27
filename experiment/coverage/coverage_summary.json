@@ -1,0 +1,134 @@
+[
+  {
+    "campaign_name": "b0_500100",
+    "strategy": "b0",
+    "seed": "500100",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "b0_500200",
+    "strategy": "b0",
+    "seed": "500200",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "b0_500300",
+    "strategy": "b0",
+    "seed": "500300",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "b0_500400",
+    "strategy": "b0",
+    "seed": "500400",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "b0_500500",
+    "strategy": "b0",
+    "seed": "500500",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "b0_pilot",
+    "strategy": "b0",
+    "seed": "pilot",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "m1_500100",
+    "strategy": "m1",
+    "seed": "500100",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "m1_500200",
+    "strategy": "m1",
+    "seed": "500200",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "m1_500300",
+    "strategy": "m1",
+    "seed": "500300",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "m1_500400",
+    "strategy": "m1",
+    "seed": "500400",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "m1_500500",
+    "strategy": "m1",
+    "seed": "500500",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  },
+  {
+    "campaign_name": "m1_pilot",
+    "strategy": "m1",
+    "seed": "pilot",
+    "lines_found": 10,
+    "lines_hit": 8,
+    "line_coverage_percent": 80.0,
+    "functions_found": 2,
+    "functions_hit": 2,
+    "function_coverage_percent": 100.0
+  }
+]

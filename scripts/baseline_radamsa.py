@@ -90,18 +90,19 @@ def main():
     parser.add_argument("--executions", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20261026)
     parser.add_argument("--timeout", type=float, default=2.0)
+    parser.add_argument("--seeds-dir", "--seed-dir", dest="seeds_dir", type=str, default="seeds")
     args = parser.parse_args()
 
-    SEEDS_DIR.mkdir(parents=True, exist_ok=True)
-    for name, data in {
-        "user.txt": b"user",
-        "test.txt": b"test",
-        "data.txt": b"data",
-        "admin.txt": b"admin",
-    }.items():
-        path = SEEDS_DIR / name
-        if not path.exists():
-            path.write_bytes(data)
+    seed_directory = ROOT / args.seeds_dir
+    seed_directory.mkdir(parents=True, exist_ok=True)
+    if not any(seed_directory.iterdir()):
+        for name, data in {
+            "user.txt": b"user",
+            "test.txt": b"test",
+            "data.txt": b"data",
+            "admin.txt": b"admin",
+        }.items():
+            (seed_directory / name).write_bytes(data)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     payload_dir = OUTPUT_DIR / "payloads"
@@ -124,7 +125,7 @@ def main():
         writer.writeheader()
 
         for execution_id in range(1, args.executions + 1):
-            source_path = (sorted(SEEDS_DIR.glob("*"))[(execution_id - 1) % len(list(SEEDS_DIR.glob("*")))])
+            source_path = (sorted(seed_directory.glob("*"))[(execution_id - 1) % len(list(seed_directory.glob("*")))])
             source_bytes = source_path.read_bytes()
             radamsa_seed = campaign_seed + execution_id
             try:

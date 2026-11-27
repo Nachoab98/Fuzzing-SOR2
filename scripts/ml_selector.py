@@ -84,6 +84,7 @@ def main():
     parser.add_argument("--execute", type=int, default=1000)
     parser.add_argument("--timeout", type=float, default=2.0)
     parser.add_argument("--model", type=str, default="models/trained/random_forest.joblib")
+    parser.add_argument("--seed-dir", type=str, default="seeds")
     args = parser.parse_args()
 
     model_path = ROOT / args.model
@@ -92,11 +93,12 @@ def main():
     candidate_dir = OUTPUT_DIR / "candidates"
     candidate_dir.mkdir(parents=True, exist_ok=True)
 
-    seed_files = sorted(SEEDS_DIR.glob("*.txt"))
+    seed_directory = ROOT / args.seed_dir
+    seed_directory.mkdir(parents=True, exist_ok=True)
+    seed_files = sorted(seed_directory.glob("*.txt"))
     if not seed_files:
-        seed_files = []
         for name, data in {"user.txt": b"user", "test.txt": b"test", "data.txt": b"data", "admin.txt": b"admin"}.items():
-            path = SEEDS_DIR / name
+            path = seed_directory / name
             path.write_bytes(data)
             seed_files.append(path)
 

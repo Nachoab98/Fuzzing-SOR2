@@ -1,0 +1,59 @@
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+=================================================================
+==31==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffb66dcb22 at pc 0x76b39584e04f bp 0x7fffb66dc9d0 sp 0x7fffb66dc160
+WRITE of size 107 at 0x7fffb66dcb22 thread T0
+    #0 0x76b39584e04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687
+    #1 0x76b39584e386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735
+    #2 0x6516373192f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38
+    #3 0x6516373192f1 in insert_record target/insert.c:9
+    #4 0x6516373193ef in main target/insert.c:20
+    #5 0x76b3955efd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #6 0x76b3955efe3f in __libc_start_main_impl ../csu/libc-start.c:392
+    #7 0x651637319184 in _start (/workspace/target/insert_asan+0x1184)
+
+Address 0x7fffb66dcb22 is located in stack of thread T0 at offset 82 in frame
+    #0 0x651637319258 in insert_record target/insert.c:4
+
+  This frame has 1 object(s):
+    [32, 82) 'query_buffer' (line 5) <== Memory access at offset 82 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf
+Shadow bytes around the buggy address:
+  0x100076cd3910: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd3920: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd3930: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd3940: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd3950: 00 00 00 00 00 00 00 00 00 00 f1 f1 f1 f1 00 00
+=>0x100076cd3960: 00 00 00 00[02]f3 f3 f3 f3 f3 00 00 00 00 00 00
+  0x100076cd3970: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd3980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd3990: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd39a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100076cd39b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+  Shadow gap:              cc
+==31==ABORTING
+[Inferior 1 (process 31) exited with code 01]
+experiment/gdb_commands.txt:5: Error in sourced command file:
+No stack.

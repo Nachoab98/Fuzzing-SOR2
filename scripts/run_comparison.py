@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--executions", type=int, default=1000)
     parser.add_argument("--candidates", type=int, default=2000)
     parser.add_argument("--base-seed", type=int, default=300000)
+    parser.add_argument("--seed-dir", type=str, default="seeds/testing")
+    parser.add_argument("--model", type=str, default="models/training_campaign/random_forest.joblib")
     args = parser.parse_args()
 
     output = ROOT / "experiment" / "comparison"
@@ -30,6 +32,7 @@ def main():
             "python3", "scripts/baseline_radamsa.py",
             "--executions", str(args.executions),
             "--seed", str(campaign_seed),
+            "--seed-dir", args.seed_dir,
         ])
         b0_summary = json.loads(
             (ROOT / "experiment" / "radamsa_baseline" / f"campaign_{campaign_seed}_summary.json").read_text(encoding="utf-8")
@@ -40,6 +43,8 @@ def main():
             "--campaign-seed", str(campaign_seed),
             "--candidates", str(args.candidates),
             "--execute", str(args.executions),
+            "--seed-dir", args.seed_dir,
+            "--model", args.model,
         ])
         m1_summary = json.loads(
             (ROOT / "experiment" / "ml_prioritization" / f"campaign_{campaign_seed}_summary.json").read_text(encoding="utf-8")
@@ -52,6 +57,8 @@ def main():
         "executions_per_campaign": args.executions,
         "m1_candidates_per_campaign": args.candidates,
         "base_seed": args.base_seed,
+        "seed_dir": args.seed_dir,
+        "model": args.model,
         "campaign_results": campaigns,
     }
     (output / "comparison_summary.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
