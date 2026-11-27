@@ -1,0 +1,1402 @@
+[
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_1.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_10.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_100.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_11.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_12.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_13.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_14.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_15.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_16.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_17.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_18.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_19.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_2.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_20.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_21.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_22.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_23.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_24.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_25.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_26.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_27.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_28.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_29.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_3.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_30.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_31.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_32.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_33.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_34.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_35.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_36.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_37.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_38.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_39.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_4.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_40.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_41.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_42.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_43.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_44.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_45.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_46.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_47.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_48.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_49.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_5.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_50.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_51.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_52.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_53.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_54.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_55.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_56.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_57.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_58.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_59.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_6.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_60.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_61.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_62.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_63.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_64.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_65.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_66.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_67.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_68.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_69.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_7.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_70.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_71.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_72.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_73.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_74.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_75.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_76.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_77.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_78.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_79.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_8.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_80.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_81.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_82.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_83.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_84.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_85.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_86.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_87.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_88.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_89.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_9.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_90.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_91.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_92.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_93.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_94.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_95.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_96.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_97.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_98.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/crash_payload_99.bin",
+    "previous_name_label": "crash",
+    "category": "memory_error_confirmed",
+    "signature": "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf",
+    "returncode": 1
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_1.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_10.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_100.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_11.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_12.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_13.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_14.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_15.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_16.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_17.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_18.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_19.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_2.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_20.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_21.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_22.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_23.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_24.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_25.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_26.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_27.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_28.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_29.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_3.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_30.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_31.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_32.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_33.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_34.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_35.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_36.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_37.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_38.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_39.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_4.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_40.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_41.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_42.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_43.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_44.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_45.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_46.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_47.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_48.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_49.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_5.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_50.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_51.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_52.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_53.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_54.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_55.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_56.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_57.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_58.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_59.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_6.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_60.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_61.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_62.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_63.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_64.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_65.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_66.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_67.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_68.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_69.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_7.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_70.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_71.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_72.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_73.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_74.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_75.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_76.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_77.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_78.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_79.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_8.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_80.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_81.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_82.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_83.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_84.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_85.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_86.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_87.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_88.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_89.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_9.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_90.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_91.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_92.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_93.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_94.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_95.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_96.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_97.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_98.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  },
+  {
+    "payload": "experiment/balanced/payloads/success_payload_99.bin",
+    "previous_name_label": "success",
+    "category": "normal",
+    "signature": "",
+    "returncode": 0
+  }
+]

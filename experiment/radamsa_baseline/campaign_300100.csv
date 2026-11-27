@@ -1,0 +1,21 @@
+id,campaign_seed,radamsa_seed,source_seed,input_size_bytes,elapsed_seconds,returncode,category,signature,payload_sha256,payload_file
+1,300100,300101,admin.txt,9,0.04744566199951805,0,normal,,f9cc7a6ed76173f9bf403737e4ed8977718620d9ef75489b6fa135a295b654dd,experiment/radamsa_baseline/payloads/000001.bin
+2,300100,300102,data.txt,3,0.03800072299964086,0,normal,,fe9154f8681db616174580c9fbb8913ed69dc5c09f8b8b2c4132909703f4e9bb,experiment/radamsa_baseline/payloads/000002.bin
+3,300100,300103,test.txt,2,0.0432227689998399,0,normal,,469cc643a19fb75901e5d331b8dc14befa8b98810b246c2fb22fff0c382dc39e,experiment/radamsa_baseline/payloads/000003.bin
+4,300100,300104,user.txt,2,0.038760856999942916,0,normal,,13bd1ce298ecbaf1b7cd975f628cfe7856a9180fe4a024fd82b400195b99eca2,experiment/radamsa_baseline/payloads/000004.bin
+5,300100,300105,admin.txt,5,0.044899787000758806,0,normal,,1459bfbd4a8af50e2c0a4e827674f66401dd2ac451e0cf46b19fd3d9ff843020,experiment/radamsa_baseline/payloads/000005.bin
+6,300100,300106,data.txt,6,0.03902850299891725,0,normal,,011fa6dfe81edd8b308ec4d26372c661f48f1884a1dff087c37bd4fbaae41d1f,experiment/radamsa_baseline/payloads/000006.bin
+7,300100,300107,test.txt,8,0.04029798000010487,0,normal,,a793541928b0eb2ed1ea121524b257b9e1cfb350832b8ea452cf02c95e251ce2,experiment/radamsa_baseline/payloads/000007.bin
+8,300100,300108,user.txt,12,0.0416280959998403,0,normal,,673f77b6ec6cecff98591ce580941c387b62a0ddd34a10e011a110a2ad09ce6f,experiment/radamsa_baseline/payloads/000008.bin
+9,300100,300109,admin.txt,8,0.14458199000000604,0,normal,,944d4bb6628108f296b869fc320d1be08e6b4d63fdedb0704741b90a8d42398f,experiment/radamsa_baseline/payloads/000009.bin
+10,300100,300110,data.txt,14,0.06693422299940721,0,normal,,569cb6b93c4c8104f96d819e782f1e66fb3addacb4d408f6b44a9fca346bb9a6,experiment/radamsa_baseline/payloads/000010.bin
+11,300100,300111,test.txt,692,0.032360182000047644,1,memory_error_confirmed,AddressSanitizer error confirmed,6fd2086b290e3bcabd80d6da8106ac3562579b015051a69d48b3764b157b0890,experiment/radamsa_baseline/payloads/000011.bin
+12,300100,300112,user.txt,284,0.030518850000589737,1,memory_error_confirmed,AddressSanitizer error confirmed,be4587625d26a4b030430befc94178ef8691923a34080f0454db37ee6661aa3c,experiment/radamsa_baseline/payloads/000012.bin
+13,300100,300113,admin.txt,11,0.04698803999963275,0,normal,,26830feb4cca2b738497f1edcdee02874f34dd73b8e5fc8751d4b3333f06a347,experiment/radamsa_baseline/payloads/000013.bin
+14,300100,300114,data.txt,6,0.043337865001376485,0,normal,,6c5bae2e06a1e64e7817e803e0eadff553fd7edd96ab739cec618aac6866fa26,experiment/radamsa_baseline/payloads/000014.bin
+15,300100,300115,test.txt,32772,0.028695893999611144,1,memory_error_confirmed,AddressSanitizer error confirmed,38ec44ad8ae5e5d9875bea614ee09e261ae4c1538a447a1a211e9ae377dba704,experiment/radamsa_baseline/payloads/000015.bin
+16,300100,300116,user.txt,8,0.040197206999437185,0,normal,,6090f7444761b99045d02e36efc74fecdd4201a32a7e98a2e1155a62e0f4f469,experiment/radamsa_baseline/payloads/000016.bin
+17,300100,300117,admin.txt,16391,0.028140440001152456,1,memory_error_confirmed,AddressSanitizer error confirmed,5a3b5421abdc76fa736cc6b07a3a2d93acce068ac6d8a75045e5c086d0fdfec7,experiment/radamsa_baseline/payloads/000017.bin
+18,300100,300118,data.txt,8,0.040263679999043234,0,normal,,cc81f044dd12db4f8b7a86628f6c612c27fa335b911d73c71793cdbace7c9daa,experiment/radamsa_baseline/payloads/000018.bin
+19,300100,300119,test.txt,8,0.03702657899884798,0,normal,,567e3c81657129764b9c512d2dab394ba6f6900b0483a4cc991ac461d6e687a2,experiment/radamsa_baseline/payloads/000019.bin
+20,300100,300120,user.txt,398,0.023494473000027938,1,memory_error_confirmed,AddressSanitizer error confirmed,e0ca34642b18d11109480491f059d7142731b3faf4d5e7ce92520eab5f9fd664,experiment/radamsa_baseline/payloads/000020.bin

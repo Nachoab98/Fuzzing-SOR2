@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(command):
+    return subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--campaigns", type=int, default=5)
+    parser.add_argument("--executions", type=int, default=1000)
+    parser.add_argument("--candidates", type=int, default=2000)
+    parser.add_argument("--base-seed", type=int, default=300000)
+    args = parser.parse_args()
+
+    output = ROOT / "experiment" / "comparison"
+    output.mkdir(parents=True, exist_ok=True)
+
+    campaigns = []
+    for campaign_number in range(1, args.campaigns + 1):
+        campaign_seed = args.base_seed + campaign_number * 100
+
+        b0 = run([
+            "python3", "scripts/baseline_radamsa.py",
+            "--executions", str(args.executions),
+            "--seed", str(campaign_seed),
+        ])
+        b0_summary = json.loads(
+            (ROOT / "experiment" / "radamsa_baseline" / f"campaign_{campaign_seed}_summary.json").read_text(encoding="utf-8")
+        )
+
+        m1 = run([
+            "python3", "scripts/ml_selector.py",
+            "--campaign-seed", str(campaign_seed),
+            "--candidates", str(args.candidates),
+            "--execute", str(args.executions),
+        ])
+        m1_summary = json.loads(
+            (ROOT / "experiment" / "ml_prioritization" / f"campaign_{campaign_seed}_summary.json").read_text(encoding="utf-8")
+        )
+
+        campaigns.append({"campaign": campaign_number, "B0": b0_summary, "M1": m1_summary})
+
+    report = {
+        "campaigns": args.campaigns,
+        "executions_per_campaign": args.executions,
+        "m1_candidates_per_campaign": args.candidates,
+        "base_seed": args.base_seed,
+        "campaign_results": campaigns,
+    }
+    (output / "comparison_summary.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

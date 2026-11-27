@@ -1,0 +1,21 @@
+id,campaign_seed,radamsa_seed,source_seed,input_size_bytes,elapsed_seconds,returncode,category,signature,payload_sha256,payload_file
+1,300200,300201,admin.txt,4,0.04687939300129074,0,normal,,f49760cf6497ad830a8e74e621f141f0ee014e2ce6e59a3886c090afe2fc2b85,experiment/radamsa_baseline/payloads/000001.bin
+2,300200,300202,data.txt,6,0.03908235800008697,0,normal,,3b9f8e64141859c0ebcb396a416b74c7725133aea29136eaa98d7f5699a37ca9,experiment/radamsa_baseline/payloads/000002.bin
+3,300200,300203,test.txt,9,0.038793779000116047,0,normal,,e7226d8de58a3da542186d42e6f715305fc11c94e41daa7c8a43c3f7a9b51b0e,experiment/radamsa_baseline/payloads/000003.bin
+4,300200,300204,user.txt,5,0.03879644900007406,0,normal,,9dd05fd6c5b542586d98f0f211219604b3706ad3245e95eb6cfc323bd7eec80d,experiment/radamsa_baseline/payloads/000004.bin
+5,300200,300205,admin.txt,0,0.03654632299912919,0,normal,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,experiment/radamsa_baseline/payloads/000005.bin
+6,300200,300206,data.txt,6,0.039553472999614314,0,normal,,5bde028dd304390f2b44d318856f520df9e14d3e5bde005f1fddf1e86a39d735,experiment/radamsa_baseline/payloads/000006.bin
+7,300200,300207,test.txt,59,0.3109346639994328,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,fac40103b1280cf9a0825284e0bf3dc221eed5f95aa62f4313407b8d8b53af76,experiment/radamsa_baseline/payloads/000007.bin
+8,300200,300208,user.txt,19,0.04213800499928766,0,normal,,4ec84e7650ea732160ecc6dc4225af66f111251e816ffcd39817ef081ce5c234,experiment/radamsa_baseline/payloads/000008.bin
+9,300200,300209,admin.txt,0,0.03551047499968263,0,normal,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,experiment/radamsa_baseline/payloads/000009.bin
+10,300200,300210,data.txt,4,0.031342041000243626,0,normal,,8c4c695a0a02fc1f0d4f18059d9b88cc424a6b15ec7ed4a021168f0f385bbb76,experiment/radamsa_baseline/payloads/000010.bin
+11,300200,300211,test.txt,26,0.36206363800010877,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,9f5033336d95304f7ef2e0fc3f9051f3fbb0977529408095c3d8f6454e178912,experiment/radamsa_baseline/payloads/000011.bin
+12,300200,300212,user.txt,0,0.07655277300000307,0,normal,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,experiment/radamsa_baseline/payloads/000012.bin
+13,300200,300213,admin.txt,9,0.04382727000120212,0,normal,,778aef84a6d1f5ae5bf24bc496a1c62cf037ffa94069ef05c7207fbb68b2ed51,experiment/radamsa_baseline/payloads/000013.bin
+14,300200,300214,data.txt,7,0.04372491399954015,0,normal,,b54a443a80325565ab4908914899734c7ce78b566ad671c3f676d787b91dd61c,experiment/radamsa_baseline/payloads/000014.bin
+15,300200,300215,test.txt,25,0.46705388400005177,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,c4ba3395c491f59d9e0b6a7869520d57021fa4dc414ebfbe612fa1eef5b53f50,experiment/radamsa_baseline/payloads/000015.bin
+16,300200,300216,user.txt,11,0.03355294999892067,0,normal,,9b9d975c8023e9c9cadbc2ef583fa0184c7033275f241c2baea498e9e0a29261,experiment/radamsa_baseline/payloads/000016.bin
+17,300200,300217,admin.txt,8,0.040542205000747344,0,normal,,90928fd60acc88ca2e5a852e361023d91ff1863540fd3d6b88dbc14f7f54fdf3,experiment/radamsa_baseline/payloads/000017.bin
+18,300200,300218,data.txt,4,0.04004242299924954,0,normal,,34166db213599744ec873aa59e73a5cc082d7d17abc5fda78c52fb1876ff21ac,experiment/radamsa_baseline/payloads/000018.bin
+19,300200,300219,test.txt,2,0.03988543800005573,0,normal,,f056b8cae37dc3ed60ee52da9a2951f8a6c531fe3222a3ad6835dbdd905c7d2a,experiment/radamsa_baseline/payloads/000019.bin
+20,300200,300220,user.txt,4,0.03961051699843665,0,normal,,97d3c62e9db89b09688ff43f1738d6b98467d701cdd73f2bd053581a70f2ff79,experiment/radamsa_baseline/payloads/000020.bin

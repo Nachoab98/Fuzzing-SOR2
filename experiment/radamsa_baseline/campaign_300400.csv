@@ -1,0 +1,21 @@
+id,campaign_seed,radamsa_seed,source_seed,input_size_bytes,elapsed_seconds,returncode,category,signature,payload_sha256,payload_file
+1,300400,300401,admin.txt,6162,0.032980881000185036,1,memory_error_confirmed,AddressSanitizer error confirmed,16ec6be7d26a79dcc9f2bcc409f501e6f73f22661eb0bad5a7f3dac39a852ead,experiment/radamsa_baseline/payloads/000001.bin
+2,300400,300402,data.txt,4,0.047439947000384564,0,normal,,cec3a9b89b2e391393d0f68e4bc12a9fa6cf358b3cdf79496dc442d52b8dd528,experiment/radamsa_baseline/payloads/000002.bin
+3,300400,300403,test.txt,4,0.07214997600021889,0,normal,,3cf51546b17c638eb22977257c5d5d8e75800ceef7ac16b3b0b9dafd2c8b87a3,experiment/radamsa_baseline/payloads/000003.bin
+4,300400,300404,user.txt,11,0.04974164200029918,0,normal,,8b65001499fd422e6105349f20d24b06c07e462a3733921d708c381c176c45ee,experiment/radamsa_baseline/payloads/000004.bin
+5,300400,300405,admin.txt,6,0.04448449200026516,0,normal,,fc3f89cbadfb2f3caf610d99bb9dc92f107bdff59ef770d2bbcde88e1a80a9b3,experiment/radamsa_baseline/payloads/000005.bin
+6,300400,300406,data.txt,0,0.03837014599957911,0,normal,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,experiment/radamsa_baseline/payloads/000006.bin
+7,300400,300407,test.txt,120,0.287690893999752,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,6604b73807cafe60d514c57235b9245d68bbb679a5a4fd660e71e9bac45b07f0,experiment/radamsa_baseline/payloads/000007.bin
+8,300400,300408,user.txt,16,0.03249639100067725,0,normal,,91f3d80f49856de9135104a2cd4e14137d8a2918cd39f1793d3506813bedb556,experiment/radamsa_baseline/payloads/000008.bin
+9,300400,300409,admin.txt,30,0.2769238269993366,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,da739d0186fd53a96121be109916c418b06eda838f83874523d261c9c4a202e2,experiment/radamsa_baseline/payloads/000009.bin
+10,300400,300410,data.txt,4,0.02779776799980027,0,normal,,3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7,experiment/radamsa_baseline/payloads/000010.bin
+11,300400,300411,test.txt,17,0.03042195099988021,0,normal,,51058955372eca853c5e662a6b3f656615c19a523b6f589400ca52740dbad173,experiment/radamsa_baseline/payloads/000011.bin
+12,300400,300412,user.txt,9,0.029500286000256892,0,normal,,52bdfa8a2e44cb9ddaf7103d3dbbe1ca999b3c675924e6587ed3a744b3e19b75,experiment/radamsa_baseline/payloads/000012.bin
+13,300400,300413,admin.txt,5,0.02693487900069158,0,normal,,e9919c0f91e673604c922f8a0f51f7e1861bcf92eb8b3b8f8cc499b5e6b5721d,experiment/radamsa_baseline/payloads/000013.bin
+14,300400,300414,data.txt,4,0.02756955200129596,0,normal,,7c37ba020c93db7dc6179118e48834f9013219eb28a5410442dd34db4f119618,experiment/radamsa_baseline/payloads/000014.bin
+15,300400,300415,test.txt,40,0.23805829000048107,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,dce99ee64ffa495ca09c5c684c555e7214fe4d1894c50f22aece8e417cf67d26,experiment/radamsa_baseline/payloads/000015.bin
+16,300400,300416,user.txt,4,0.03726016200016602,0,normal,,b917f717fc04aaea1d12ac62d4967b1b017d9f17cc995953249a18f8bbbe4bd4,experiment/radamsa_baseline/payloads/000016.bin
+17,300400,300417,admin.txt,21,0.3437396310000622,1,memory_error_confirmed,SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf,78bc90c1893cbbe5313bee049cd15f89e2fa2e4d9534ae79d113824ecf20756a,experiment/radamsa_baseline/payloads/000017.bin
+18,300400,300418,data.txt,1,0.02258090899886156,0,normal,,ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb,experiment/radamsa_baseline/payloads/000018.bin
+19,300400,300419,test.txt,5,0.0249935669999104,0,normal,,5f14f87e025afc5e54d4c54703e26f481d68a8bd3a2e292f7de2729a7fccbd97,experiment/radamsa_baseline/payloads/000019.bin
+20,300400,300420,user.txt,0,0.024976833001346677,0,normal,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,experiment/radamsa_baseline/payloads/000020.bin

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.gcda
+*.gcov
+models/trained/*.joblib
+experiment/coverage/*/html/

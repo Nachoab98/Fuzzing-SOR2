@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET = ROOT / "target" / "insert_asan"
+SEEDS_DIR = ROOT / "seeds"
+OUTPUT_DIR = ROOT / "experiment" / "radamsa_baseline"
+
+
+def classify(returncode, stderr, timed_out, env_error):
+    text = stderr.decode("utf-8", "replace")
+    if env_error:
+        return "environment_problem", env_error
+    if timed_out:
+        return "timeout", ""
+    if "AddressSanitizer" in text:
+        return "memory_error_confirmed", extract_signature(text)
+    if returncode not in (0, 1):
+        return "abnormal_termination_unconfirmed", ""
+    if returncode == 1:
+        return "usage_error", ""
+    return "normal", ""
+
+
+def extract_signature(text):
+    summary = ""
+    for line in text.splitlines():
+        if "SUMMARY: AddressSanitizer:" in line:
+            summary = line.strip()
+            break
+    return summary or "AddressSanitizer error confirmed"
+
+
+def radamsa(seed_bytes, seed):
+    result = subprocess.run(
+        ["radamsa", "-s", str(seed)],
+        input=seed_bytes,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=10,
+    )
+    result.check_returncode()
+    return result.stdout
+
+
+def execute(payload, timeout):
+    started = time.perf_counter()
+    timed_out = False
+    env_error = ""
+    try:
+        result = subprocess.run(
+            [str(TARGET), payload],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=timeout,
+        )
+        returncode = result.returncode
+        stdout = result.stdout
+        stderr = result.stderr
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        returncode = None
+        stdout = b""
+        stderr = b""
+    except (ValueError, OSError) as error:
+        returncode = None
+        stdout = b""
+        stderr = b""
+        env_error = repr(error)
+    elapsed = time.perf_counter() - started
+    category, signature = classify(returncode, stderr, timed_out, env_error)
+    return {
+        "elapsed_seconds": elapsed,
+        "returncode": returncode,
+        "category": category,
+        "signature": signature,
+        "stdout": stdout.decode("utf-8", "replace"),
+        "stderr": stderr.decode("utf-8", "replace"),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--executions", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=20261026)
+    parser.add_argument("--timeout", type=float, default=2.0)
+    args = parser.parse_args()
+
+    SEEDS_DIR.mkdir(parents=True, exist_ok=True)
+    for name, data in {
+        "user.txt": b"user",
+        "test.txt": b"test",
+        "data.txt": b"data",
+        "admin.txt": b"admin",
+    }.items():
+        path = SEEDS_DIR / name
+        if not path.exists():
+            path.write_bytes(data)
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    payload_dir = OUTPUT_DIR / "payloads"
+    payload_dir.mkdir(parents=True, exist_ok=True)
+    campaign_seed = args.seed
+    start_wall = time.perf_counter()
+
+    csv_path = OUTPUT_DIR / f"campaign_{campaign_seed}.csv"
+    fieldnames = [
+        "id", "campaign_seed", "radamsa_seed", "source_seed", "input_size_bytes",
+        "elapsed_seconds", "returncode", "category", "signature",
+        "payload_sha256", "payload_file"
+    ]
+
+    unique_signatures = set()
+    counts = {}
+
+    with csv_path.open("w", newline="", encoding="utf-8") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for execution_id in range(1, args.executions + 1):
+            source_path = (sorted(SEEDS_DIR.glob("*"))[(execution_id - 1) % len(list(SEEDS_DIR.glob("*")))])
+            source_bytes = source_path.read_bytes()
+            radamsa_seed = campaign_seed + execution_id
+            try:
+                payload = radamsa(source_bytes, radamsa_seed)
+            except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+                row = {
+                    "id": execution_id,
+                    "campaign_seed": campaign_seed,
+                    "radamsa_seed": radamsa_seed,
+                    "source_seed": source_path.name,
+                    "input_size_bytes": 0,
+                    "elapsed_seconds": 0,
+                    "returncode": None,
+                    "category": "environment_problem",
+                    "signature": repr(error),
+                    "payload_sha256": "",
+                    "payload_file": "",
+                }
+                writer.writerow(row)
+                counts["environment_problem"] = counts.get("environment_problem", 0) + 1
+                continue
+
+            payload = payload.replace(b"\x00", b"")
+            payload_sha = hashlib.sha256(payload).hexdigest()
+            payload_file = payload_dir / f"{execution_id:06d}.bin"
+            payload_file.write_bytes(payload)
+
+            result = execute(payload, args.timeout)
+            category = result["category"]
+            counts[category] = counts.get(category, 0) + 1
+            if category == "memory_error_confirmed":
+                unique_signatures.add(result["signature"])
+
+            writer.writerow({
+                "id": execution_id,
+                "campaign_seed": campaign_seed,
+                "radamsa_seed": radamsa_seed,
+                "source_seed": source_path.name,
+                "input_size_bytes": len(payload),
+                "elapsed_seconds": result["elapsed_seconds"],
+                "returncode": result["returncode"],
+                "category": category,
+                "signature": result["signature"],
+                "payload_sha256": payload_sha,
+                "payload_file": str(payload_file.relative_to(ROOT)),
+            })
+
+    total_elapsed = time.perf_counter() - start_wall
+    summary = {
+        "executions_requested": args.executions,
+        "executions_registered": sum(counts.values()),
+        "campaign_seed": campaign_seed,
+        "timeout_seconds": args.timeout,
+        "target": str(TARGET.relative_to(ROOT)),
+        "total_elapsed_seconds": total_elapsed,
+        "executions_per_second": sum(counts.values()) / total_elapsed if total_elapsed else 0,
+        "counts": counts,
+        "distinct_confirmed_signatures": len(unique_signatures),
+    }
+    (OUTPUT_DIR / f"campaign_{campaign_seed}_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

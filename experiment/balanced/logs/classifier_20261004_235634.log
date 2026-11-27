@@ -1,0 +1,19 @@
+Construyendo dataset desde la carpeta 'payloads'...
+Total de muestras procesadas: 200 (Crashes: 100 | Exitosos: 100)
+
+--- Resultados Comparativos de los Modelos ML ---
+
+Regresión Logística:
+ - Exactitud (Accuracy) : 1.00
+ - Precisión (Precision): 1.00
+ - Recall (Sensibilidad): 1.00
+
+Support Vector Machine (SVM):
+ - Exactitud (Accuracy) : 0.47
+ - Precisión (Precision): 0.00
+ - Recall (Sensibilidad): 0.00
+
+Random Forest:
+ - Exactitud (Accuracy) : 1.00
+ - Precisión (Precision): 1.00
+ - Recall (Sensibilidad): 1.00
