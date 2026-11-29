@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -19,7 +20,7 @@ def classify(returncode, stderr, timed_out, env_error):
         return "environment_problem", env_error
     if timed_out:
         return "timeout", ""
-    if "AddressSanitizer" in text:
+    if "ERROR: AddressSanitizer:" in text or "SUMMARY: AddressSanitizer:" in text:
         return "memory_error_confirmed", extract_signature(text)
     if returncode not in (0, 1):
         return "abnormal_termination_unconfirmed", ""
@@ -29,21 +30,29 @@ def classify(returncode, stderr, timed_out, env_error):
 
 
 def extract_signature(text):
-    summary = ""
+    error_type = "unknown_asan_error"
     for line in text.splitlines():
-        if "SUMMARY: AddressSanitizer:" in line:
-            summary = line.strip()
+        if "ERROR: AddressSanitizer:" in line:
+            error_type = line.split("ERROR: AddressSanitizer:", 1)[1].split(" on address", 1)[0].strip()
             break
-    return summary or "AddressSanitizer error confirmed"
+        if "SUMMARY: AddressSanitizer:" in line:
+            error_type = line.split("SUMMARY: AddressSanitizer:", 1)[1].split(" ../../", 1)[0].strip()
+    frame = next(
+        (re.search(r"in insert_record (target/insert\.c:\d+)", line) for line in text.splitlines()
+         if "in insert_record target/insert.c:" in line),
+        None,
+    )
+    location = frame.group(1) if frame else "insert_record"
+    return f"{error_type}|{location}"
 
 
-def radamsa(seed_bytes, seed):
+def radamsa(seed_bytes, seed, timeout=10):
     result = subprocess.run(
         ["radamsa", "-s", str(seed)],
         input=seed_bytes,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        timeout=10,
+        timeout=timeout,
     )
     result.check_returncode()
     return result.stdout
@@ -105,7 +114,7 @@ def main():
             (seed_directory / name).write_bytes(data)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    payload_dir = OUTPUT_DIR / "payloads"
+    payload_dir = OUTPUT_DIR / "payloads" / f"campaign_{args.seed}"
     payload_dir.mkdir(parents=True, exist_ok=True)
     campaign_seed = args.seed
     start_wall = time.perf_counter()
@@ -119,6 +128,7 @@ def main():
 
     unique_signatures = set()
     counts = {}
+    first_confirmed_elapsed = None
 
     with csv_path.open("w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
@@ -158,6 +168,8 @@ def main():
             counts[category] = counts.get(category, 0) + 1
             if category == "memory_error_confirmed":
                 unique_signatures.add(result["signature"])
+                if first_confirmed_elapsed is None:
+                    first_confirmed_elapsed = time.perf_counter() - start_wall
 
             writer.writerow({
                 "id": execution_id,
@@ -182,6 +194,7 @@ def main():
         "target": str(TARGET.relative_to(ROOT)),
         "total_elapsed_seconds": total_elapsed,
         "executions_per_second": sum(counts.values()) / total_elapsed if total_elapsed else 0,
+        "first_confirmed_memory_error_elapsed_seconds": first_confirmed_elapsed,
         "counts": counts,
         "distinct_confirmed_signatures": len(unique_signatures),
     }

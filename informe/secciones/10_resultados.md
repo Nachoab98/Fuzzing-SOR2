@@ -1,158 +1,78 @@
-# Resultados
+# Resultados y análisis
 
-## Evidencias verificadas
+Los resultados se presentan en dos modalidades que mantienen separados sus presupuestos y denominadores: mismo número de ejecuciones del programa y mismo tiempo de pared. Las campañas `500100`–`500500` y los pilotos `300000`–`400000` se conservan como historial, pero quedaron supersedidos tras la auditoría de trazabilidad y no se usan como resultados finales.
 
-Hasta el momento se dispone de:
+## Modalidad 1: presupuesto equivalente de ejecuciones
 
-- `insert.c` original;
-- un binario ELF existente;
-- 200 entradas binarias: 100 nombradas como crash y 100 nombradas como exitosas;
-- un registro automático de 200 filas utilizado por el entrenamiento actual;
-- logs de dos ejecuciones de recolección y una evaluación de clasificadores;
-- métricas reportadas para los clasificadores existentes.
+B0 ejecutó 1.000 mutaciones por campaña. M1 generó 2.000 candidatos, los puntuó con Random Forest y ejecutó los 1.000 mejor clasificados. Las parejas usaron semillas compartidas dentro de cada pareja y rangos no solapados entre campañas.
 
-## Restricciones de interpretación
+| Semilla | B0 ASan | M1 ASan | B0 timeout | M1 timeout | B0 total (s) | M1 total (s) | B0 primer ASan (s) | M1 primer ASan (s) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 702000 | 208 | 501 | 168 | 206 | 1344.42 | 1403.49 | 2.24 | 346.64 |
+| 704000 | 250 | 677 | 106 | 3 | 1160.77 | 425.68 | 1.27 | 131.93 |
+| 706000 | 396 | 748 | 2 | 1 | 274.78 | 363.70 | 0.97 | 67.93 |
+| 708000 | 403 | 700 | 0 | 0 | 248.24 | 319.25 | 0.86 | 77.30 |
+| 710000 | 384 | 698 | 1 | 0 | 250.79 | 282.51 | 0.69 | 64.20 |
 
-Las métricas actuales no pueden presentarse como validación de fallos de memoria porque el código etiqueta `exit_code != 0` como crash sin confirmar ASan. Además, no existe registro suficiente de campaña, tiempo, semillas ni validación por familias.
+| Métrica, media ± desviación estándar muestral | B0 | M1 |
+|---|---:|---:|
+| Reportes ASan reproducibles por 1.000 ejecuciones | 328.2 ± 92.0 | 664.8 ± 95.2 |
+| Tiempo total de estrategia (s) | 655.80 ± 548.75 | 558.93 ± 475.13 |
+| Throughput total (objetivos/s) | 2.65 | 2.50 |
+| Primer reporte ASan desde el inicio de estrategia (s) | 1.20 ± 0.62 | 137.60 ± 120.01 |
+| Timeouts por campaña | 55.4 | 42.0 |
+| Problemas de entorno por campaña | 3.0 | 5.6 |
 
-## Datos pendientes
+Las medianas de duración total fueron 274.78 s para B0 y 363.70 s para M1. Por tanto, la menor media de M1 no describe una ventaja estable: hay una fuerte dispersión temporal y la mediana invierte el orden. M1 tuvo 3.29 ejecuciones/s durante su propia fase de ejecución, sin contar la preparación; ese throughput parcial no reemplaza el 2.50 ejecuciones/s del ciclo total. La generación y selección retrasaron el primer reporte observado con M1.
 
-- resultados ASan de las entradas;
-- baseline de aproximadamente 1.000 ejecuciones;
-- cobertura gcov/lcov;
-- cinco campañas B0;
-- cinco campañas M1;
-- tiempo hasta el primer fallo;
-- fallos distintos y reproducciones;
-- costo de entrenamiento e inferencia.
+## Modalidad 2: presupuesto equivalente de tiempo
 
-Las secciones con datos pendientes deben dejarse explícitas hasta que existan archivos y logs verificables.
+Se ejecutaron cinco parejas finales con límite nominal de 30 segundos por estrategia y semillas 1050000, 1080000, 1110000, 1140000 y 1170000. B0 midió generación, ejecución y registro. M1 midió carga del modelo, generación de lotes, extracción, inferencia, ordenamiento, ejecución y registro. El timeout individual del objetivo fue 2 segundos; M1 generó lotes de hasta 200 candidatos y seleccionó la mitad con mayor puntaje.
 
-## Evidencia real de la Actividad 1
+| Semilla | B0 reportes | M1 reportes | B0 primer ASan (s) | M1 primer ASan (s) |
+|---:|---:|---:|---:|---:|
+| 1050000 | 58 | 64 | 0.310 | 13.565 |
+| 1080000 | 60 | 63 | 0.124 | 11.952 |
+| 1110000 | 64 | 71 | 0.701 | 12.368 |
+| 1140000 | 64 | 68 | 0.727 | 9.824 |
+| 1170000 | 58 | 65 | 0.257 | 12.326 |
 
-Se obtuvo un entorno Linux aislado mediante Docker e imagen Ubuntu. Las compilaciones normal, ASan y gcov fueron creadas dentro de `/workspace/target`.
+| Reportes acumulados medios (desviación estándar muestral) | B0 | M1 |
+|---|---:|---:|
+| 5 s | 9.2 (2.17) | 0.0 (0.00) |
+| 10 s | 19.2 (1.92) | 0.4 (0.89) |
+| 15 s | 29.4 (3.58) | 22.0 (4.30) |
+| 20 s | 39.4 (3.65) | 40.6 (5.90) |
+| 25 s | 49.8 (5.07) | 54.0 (3.00) |
+| 30 s nominales | 60.8 (3.03) | 66.2 (3.27) |
 
-La prueba inicial confirmó dos desbordamientos reales de pila:
+La curva [time_budget_curve.png](../../experiment/time_budget/time_budget_curve.png) representa estas medias cada cinco segundos y la banda de dispersión entre cinco campañas. B0 detectó primero; M1 apenas había comenzado a ejecutar a los 10 segundos y alcanzó a B0 alrededor de los 20. Al cierre nominal, M1 registró 5.4 reportes más en promedio. Estos son reportes de ejecuciones, no defectos independientes.
 
-- Entrada normal `user`: terminó con código 0 y sin ASan.
-- Entrada de 22 bytes `A`: generó `AddressSanitizer: stack-buffer-overflow` en `sprintf` dentro de `insert_record`.
-- Sin argumento y con argumentos adicionales: terminaciones controladas por código 1.
-- Entrada de 100 bytes `A`: generó el mismo desbordamiento de pila.
-- Mutación Radamsa `usre`: terminó normalmente sin ASan.
+La primera corrida temporal quedó supersedida al descubrirse que el controlador podía cerrar B0 hasta 1.9 s antes del límite cuando entraba en la ventana final de timeout, aunque el último proceso completara pronto. Se corrigió el cierre y se repitieron las cinco parejas con semillas nuevas. Los 30 s son el límite nominal: la curva incluye solo eventos con tiempo acumulado menor o igual a 30 s. El cierre efectivo de la estrategia puede ocurrir ligeramente antes o después mientras termina una operación activa y se registra su resultado; `actual_elapsed_seconds` conserva ese tiempo. Las medias observadas fueron 30.016746 s para B0 y 30.020465 s para M1; la mayor diferencia absoluta respecto de 30 s fue 0.027576 s. Se conserva así el sobrepaso máximo de hasta 0.028 s sin ajustar ni descartar resultados.
 
-## Corrección de memoria
+En M1 se generaron en promedio 208,6 candidatos por campaña. De ellos, 200 por campaña completaron extracción de características y puntuación: el clasificador seleccionó los 100 de mayor puntaje y descartó por puntaje los otros 100. Se iniciaron en promedio 74,2 ejecuciones del objetivo por campaña, contando la invocación final que quedó censurada por el límite en cuatro de las cinco campañas. Los 25,8 candidatos seleccionados restantes por campaña no llegaron a iniciarse antes del cierre; quedaron pendientes y no se reanudan en esta modalidad. Sus payloads están guardados, pero los logs no identifican individualmente esos pendientes como reanudables. En una campaña se generaron además 43 candidatos en un lote final incompleto, sin extracción ni puntuación (8,6 en promedio); no son candidatos descartados por el modelo.
 
-Se creó `target/insert_fixed.c` con validación de longitud y `snprintf`. La entrada normal `user` produjo una consulta válida. Una entrada larga fue rechazada con el mensaje de capacidad insuficiente y terminó con código 1 sin reporte ASan.
+## Desglose del costo de M1
 
-La corrección confirma que el defecto puede evitarse en el código. AddressSanitizer continúa siendo necesario para detectar otros fallos no cubiertos por esta validación.
+En la modalidad de 1.000 ejecuciones, Random Forest tomó 4.61 s de entrenamiento una sola vez. M1 promedió 122.12 s para su bloque de generación y primera extracción de características, 15.33 s para el bloque de puntuación que incluye una segunda extracción, y 421.47 s para ejecutar los candidatos seleccionados; su estrategia total promedió 558.93 s. Los registros de esta modalidad no separan la extracción ni el ordenamiento, por lo que no se atribuyen tiempos retrospectivos a esas etapas.
 
-## Reclasificación del dataset existente
+En las campañas temporales corregidas, M1 promedió 0.158 s en carga del modelo, 10.453 s en generación, 1.048 s en extracción, 0.249 s en inferencia, 0.00024 s en ordenamiento, 17.807 s ejecutando el objetivo y 0.007 s en escritura de filas CSV. B0 promedió 3.710 s en generación, 22.890 s en ejecución y 0.029 s en escritura de filas CSV. El cierre completo fue 30.017 s en B0 y 30.020 s en M1. Al restar las etapas registradas del tiempo de cierre queda un residual aritmético de 3.388 s para B0 y 0.298 s para M1. No es una etapa medida por separado: agrupa operaciones de control y manejo que no cubren los cronómetros de etapa. En B0, por ejemplo, el cronómetro de generación cubre la llamada a Radamsa, pero no la limpieza, el hash ni la escritura del payload; la escritura de una fila CSV sí está cronometrada, aunque no la preparación completa del evento. La instrumentación no permite atribuir el residual a operaciones individuales ni comparar su composición como si fuera una medición aislada.
 
-Las 200 entradas de `experiment/balanced/payloads/` fueron ejecutadas nuevamente contra el binario ASan:
+## Evaluación del modelo
 
-- 100 con `memory_error_confirmed`.
-- 100 con resultado `normal`.
+El dataset revalidado conservó 823 observaciones concluyentes: 116 positivos ASan reproducibles y 707 normales; 177 observaciones no concluyentes o no reproducidas fueron excluidas. La separación agrupada reservó tres familias de entrenamiento y dos de evaluación, con 271 negativos y 53 positivos en validación.
 
-Esta reclasificación reemplaza la etiqueta anterior basada solamente en código de salida distinto de cero. La exactitud del muestreo original sigue limitada porque el recolector buscaba deliberadamente 100 casos de cada clase.
+| Modelo | Matriz [[TN, FP], [FN, TP]] | Precisión positiva | Recall positivo | F1 positivo | Exactitud balanceada |
+|---|---|---:|---:|---:|---:|
+| Random Forest | [[271, 0], [0, 53]] | 1.000 | 1.000 | 1.000 | 1.000 |
+| Regresión logística | [[256, 15], [12, 41]] | 0.732 | 0.774 | 0.752 | 0.859 |
 
-## Prueba de baseline Radamsa
+La matriz perfecta de Random Forest se refiere solamente a la partición disponible y no prueba generalización externa. El resultado del clasificador se interpreta junto con las campañas independientes, no como sustituto de ellas.
 
-Se ejecutó una prueba estructurada de 20 entradas en el contenedor. Registró:
+## Cobertura, firmas y causas
 
-- 15 ejecuciones normales.
-- 5 errores de memoria confirmados.
-- 1 firma ASan distinta entre los positivos.
-- Tiempo total de aproximadamente 3.34 segundos.
-- Rendimiento aproximado de 5.98 ejecuciones por segundo.
+Las diez campañas de presupuesto por ejecuciones alcanzaron 8/10 líneas (80 %) y 2/2 funciones (100 %) según `experiment/coverage/coverage_summary.csv`. La cobertura fue idéntica en B0 y M1. En este objetivo pequeño la línea vulnerable ya pertenece al camino habitual; obtener más reportes no amplió el conjunto de líneas cubiertas.
 
-Esta prueba demuestra el registro de baseline, pero no reemplaza todavía la campaña objetivo de 1.000 ejecuciones.
+Cada campaña B0 y M1 presentó dos firmas diagnósticas normalizadas. La revisión de código agrupó esas formas bajo una causa raíz: el desbordamiento de `query_buffer` por `sprintf` en `insert_record`. Por tanto, los conteos de reportes, firmas y defectos independientes se mantienen separados. No se infieren vulnerabilidades nuevas a partir de cada payload repetido.
 
-## Evaluación preliminar del clasificador
-
-Sobre las 200 entradas reclasificadas se obtuvo:
-
-- Regresión logística: exactitud `0.86`, exactitud balanceada `0.86`, matriz `[24,1;6,19]`.
-- Random Forest: exactitud `1.00`, exactitud balanceada `1.00`, matriz `[25,0;0,25]`.
-
-Este resultado se obtuvo con división aleatoria y el corpus legado no conserva familias ni campañas de semillas. Por ello no demuestra generalización real. Random Forest guardó `1.00` en esta partición, pero puede reflejar que aprendió patrones artificiales del conjunto balanceado.
-
-## Prueba funcional de M1
-
-Se ejecutó una prueba con 200 candidatos y 20 entradas seleccionadas:
-
-- 18 errores ASan confirmados.
-- 2 problemas del entorno.
-- 180 candidatos descartados.
-- Generación: aproximadamente 9.18 segundos.
-- Inferencia: aproximadamente 2.44 segundos.
-- Ejecución seleccionada: aproximadamente 5.81 segundos.
-
-Esta campaña es una prueba técnica del prototipo, no una campaña experimental completa.
-
-## Comparación piloto B0/M1
-
-Se ejecutó el orquestador con cinco semillas piloto, 20 ejecuciones por estrategia y 200 candidatos por campaña M1:
-
-| Semilla | B0 ASan confirmados | M1 ASan confirmados |
-|---:|---:|---:|
-| 300100 | 5 | 20 |
-| 300200 | 3 | 20 |
-| 300300 | 7 | 20 |
-| 300400 | 5 | 20 |
-| 300500 | 6 | 20 |
-
-Cobertura lcov piloto para la campaña 300100:
-
-- B0: 80.0% de líneas.
-- M1: 80.0% de líneas.
-- Ambas estrategias: 100% de funciones.
-
-Estos valores son pilotos y no cumplen el presupuesto final de 1.000 ejecuciones por campaña ni permiten concluir generalización. Además, el modelo fue evaluado originalmente sobre una partición aleatoria del dataset balanceado legado.
-
-## Estado del experimento final independiente
-
-El orquestador está ejecutando cinco campañas B0 y cinco M1 con semillas exclusivas de `seeds/testing/`, 1.000 ejecuciones por campaña y 2.000 candidatos M1 por campaña. El modelo utilizado es Random Forest entrenado sobre `campaign_410100.csv`.
-
-Los archivos definitivos serán `campaign_500100` a `campaign_500500`. Las campañas 300000 y 400000 son pilotos o datos históricos y no deben mezclarse con el resultado independiente final.
-
-## Resultados finales independientes
-
-La ejecución final utilizó las semillas `seeds/testing/`, 1.000 ejecuciones por campaña y cinco campañas para cada estrategia. M1 generó 2.000 candidatos por campaña y seleccionó 1.000.
-
-| Campaña | B0 ASan | M1 ASan | B0 tiempo s | M1 tiempo s | B0 ejec/s | M1 ejec/s |
-|---:|---:|---:|---:|---:|---:|---:|
-| 500100 | 368 | 748 | 253.25 | 292.98 | 3.9487 | 4.1799 |
-| 500200 | 352 | 739 | 310.71 | 702.33 | 3.2184 | 1.6889 |
-| 500300 | 351 | 717 | 566.42 | 892.57 | 1.7655 | 1.4740 |
-| 500400 | 358 | 632 | 590.53 | 1121.42 | 1.6934 | 1.1283 |
-| 500500 | 313 | 751 | 700.60 | 319.61 | 1.4273 | 4.3708 |
-
-Promedios:
-
-- Errores ASan confirmados: B0 `348.4`, M1 `717.4`.
-- Tiempo B0: `484.30 s` por campaña.
-- Tiempo total M1: `665.78 s` por campaña, incluyendo generación e inferencia.
-- Ejecuciones por segundo de objetivos ejecutados: B0 `2.4107`, M1 `2.5684`.
-- Primer error M1: promedio `0.0746 s` después del inicio de ejecución seleccionada.
-- Firmas ASan distintas: `2` en todas las campañas.
-
-Los timeouts y problemas de entorno se mantienen separados y no se cuentan como fallos de memoria.
-
-## Cobertura final uniforme
-
-Las cinco campañas B0 y las cinco M1 se midieron con el mismo binario gcov y el mismo procedimiento lcov:
-
-| Estrategia | Campaña | Líneas cubiertas | Líneas totales | Cobertura líneas | Cobertura funciones |
-|---|---:|---:|---:|---:|---:|
-| B0 | 500100 | 8 | 10 | 80.0% | 100.0% |
-| B0 | 500200 | 8 | 10 | 80.0% | 100.0% |
-| B0 | 500300 | 8 | 10 | 80.0% | 100.0% |
-| B0 | 500400 | 8 | 10 | 80.0% | 100.0% |
-| B0 | 500500 | 8 | 10 | 80.0% | 100.0% |
-| M1 | 500100 | 8 | 10 | 80.0% | 100.0% |
-| M1 | 500200 | 8 | 10 | 80.0% | 100.0% |
-| M1 | 500300 | 8 | 10 | 80.0% | 100.0% |
-| M1 | 500400 | 8 | 10 | 80.0% | 100.0% |
-| M1 | 500500 | 8 | 10 | 80.0% | 100.0% |
-
-La cobertura fue idéntica en las diez campañas. Esto indica que, para este programa pequeño, M1 encontró muchos más fallos ASan confirmados sin ampliar la proporción de líneas ejecutadas dentro del barrido realizado.
+Los datos originales son `experiment/comparison/campaign_table.csv`, `aggregate.json`, `experiment/coverage/coverage_summary.csv`, los archivos `experiment/time_budget/*/events.csv` y sus `summary.json`. Las gráficas y consolidaciones se regeneran con `scripts/summarize_time_budget.py`; los resultados temporales no reemplazan la modalidad por ejecuciones.

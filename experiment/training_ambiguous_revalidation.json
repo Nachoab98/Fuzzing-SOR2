@@ -1,0 +1,2404 @@
+[
+  {
+    "id": "3",
+    "payload_file": "experiment/radamsa_baseline/payloads/000003.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==14==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc3bed3152 at pc 0x7b32de8e904f bp 0x7ffc3bed3000 sp 0x7ffc3bed2790",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==14==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc3bed3152 at pc 0x7b32de8e904f bp 0x7ffc3bed3000 sp 0x7ffc3bed2790\nWRITE of size 98 at 0x7ffc3bed3152 thread T0\n    #0 0x7b32de8e904e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7b32de8e9386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x64f8942b62f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x64f8942b62f1 in insert_record target/insert.c:9\n    #4 0x64f8942b63ef in main target/insert.c:20\n    #5 0x7b32de68ad8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7b32de68ae3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x64f8942b6184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffc3bed3152 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "4",
+    "payload_file": "experiment/radamsa_baseline/payloads/000004.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "8",
+    "payload_file": "experiment/radamsa_baseline/payloads/000008.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==17==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe167ffe52 at pc 0x7f1a0f69204f bp 0x7ffe167ffd00 sp 0x7ffe167ff490",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==17==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe167ffe52 at pc 0x7f1a0f69204f bp 0x7ffe167ffd00 sp 0x7ffe167ff490\nWRITE of size 52 at 0x7ffe167ffe52 thread T0\n    #0 0x7f1a0f69204e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7f1a0f692386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x56e37fc332f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x56e37fc332f1 in insert_record target/insert.c:9\n    #4 0x56e37fc333ef in main target/insert.c:20\n    #5 0x7f1a0f433d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7f1a0f433e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x56e37fc33184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe167ffe52 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "13",
+    "payload_file": "experiment/radamsa_baseline/payloads/000013.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==18==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffdcc7c7e2 at pc 0x70276909904f bp 0x7fffdcc7c690 sp 0x7fffdcc7be20"
+    ],
+    "stderr_prefix": "=================================================================\n==18==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffdcc7c7e2 at pc 0x70276909904f bp 0x7fffdcc7c690 sp 0x7fffdcc7be20\nWRITE of size 2856 at 0x7fffdcc7c7e2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "15",
+    "payload_file": "experiment/radamsa_baseline/payloads/000015.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "16",
+    "payload_file": "experiment/radamsa_baseline/payloads/000016.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==21==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe5e879782 at pc 0x71e51be6204f bp 0x7ffe5e879630 sp 0x7ffe5e878dc0"
+    ],
+    "stderr_prefix": "=================================================================\n==21==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe5e879782 at pc 0x71e51be6204f bp 0x7ffe5e879630 sp 0x7ffe5e878dc0\nWRITE of size 218 at 0x7ffe5e879782 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "21",
+    "payload_file": "experiment/radamsa_baseline/payloads/000021.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "22",
+    "payload_file": "experiment/radamsa_baseline/payloads/000022.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "28",
+    "payload_file": "experiment/radamsa_baseline/payloads/000028.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "33",
+    "payload_file": "experiment/radamsa_baseline/payloads/000033.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==27==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdf45365d2 at pc 0x789cccecb04f bp 0x7ffdf4536480 sp 0x7ffdf4535c10"
+    ],
+    "stderr_prefix": "=================================================================\n==27==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdf45365d2 at pc 0x789cccecb04f bp 0x7ffdf4536480 sp 0x7ffdf4535c10\nWRITE of size 2590 at 0x7ffdf45365d2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "43",
+    "payload_file": "experiment/radamsa_baseline/payloads/000043.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "44",
+    "payload_file": "experiment/radamsa_baseline/payloads/000044.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==30==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe1d2ed7a2 at pc 0x7e746f50d04f bp 0x7ffe1d2ed650 sp 0x7ffe1d2ecde0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==30==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe1d2ed7a2 at pc 0x7e746f50d04f bp 0x7ffe1d2ed650 sp 0x7ffe1d2ecde0\nWRITE of size 58 at 0x7ffe1d2ed7a2 thread T0\n    #0 0x7e746f50d04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7e746f50d386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x63a81d4b02f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x63a81d4b02f1 in insert_record target/insert.c:9\n    #4 0x63a81d4b03ef in main target/insert.c:20\n    #5 0x7e746f2aed8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7e746f2aee3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x63a81d4b0184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe1d2ed7a2 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "45",
+    "payload_file": "experiment/radamsa_baseline/payloads/000045.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "51",
+    "payload_file": "experiment/radamsa_baseline/payloads/000051.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "55",
+    "payload_file": "experiment/radamsa_baseline/payloads/000055.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "57",
+    "payload_file": "experiment/radamsa_baseline/payloads/000057.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==37==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd8ca580b2 at pc 0x7a3f9c9b704f bp 0x7ffd8ca57f60 sp 0x7ffd8ca576f0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==37==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd8ca580b2 at pc 0x7a3f9c9b704f bp 0x7ffd8ca57f60 sp 0x7ffd8ca576f0\nWRITE of size 53 at 0x7ffd8ca580b2 thread T0\n    #0 0x7a3f9c9b704e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7a3f9c9b7386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6270856ed2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6270856ed2f1 in insert_record target/insert.c:9\n    #4 0x6270856ed3ef in main target/insert.c:20\n    #5 0x7a3f9c758d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7a3f9c758e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6270856ed184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd8ca580b2 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "63",
+    "payload_file": "experiment/radamsa_baseline/payloads/000063.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "64",
+    "payload_file": "experiment/radamsa_baseline/payloads/000064.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "69",
+    "payload_file": "experiment/radamsa_baseline/payloads/000069.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==42==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd5f125e12 at pc 0x7e6bbe41b04f bp 0x7ffd5f125cc0 sp 0x7ffd5f125450",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==42==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd5f125e12 at pc 0x7e6bbe41b04f bp 0x7ffd5f125cc0 sp 0x7ffd5f125450\nWRITE of size 51 at 0x7ffd5f125e12 thread T0\n    #0 0x7e6bbe41b04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7e6bbe41b386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5b90b61492f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5b90b61492f1 in insert_record target/insert.c:9\n    #4 0x5b90b61493ef in main target/insert.c:20\n    #5 0x7e6bbe1bcd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7e6bbe1bce3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5b90b6149184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd5f125e12 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "72",
+    "payload_file": "experiment/radamsa_baseline/payloads/000072.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==43==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe9f09d572 at pc 0x7655cc30304f bp 0x7ffe9f09d420 sp 0x7ffe9f09cbb0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==43==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe9f09d572 at pc 0x7655cc30304f bp 0x7ffe9f09d420 sp 0x7ffe9f09cbb0\nWRITE of size 64 at 0x7ffe9f09d572 thread T0\n    #0 0x7655cc30304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7655cc303386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x64a75c9fd2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x64a75c9fd2f1 in insert_record target/insert.c:9\n    #4 0x64a75c9fd3ef in main target/insert.c:20\n    #5 0x7655cc0a4d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7655cc0a4e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x64a75c9fd184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe9f09d572 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "77",
+    "payload_file": "experiment/radamsa_baseline/payloads/000077.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "83",
+    "payload_file": "experiment/radamsa_baseline/payloads/000083.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==46==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcb42d0ac2 at pc 0x75be94d4c04f bp 0x7ffcb42d0970 sp 0x7ffcb42d0100",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==46==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcb42d0ac2 at pc 0x75be94d4c04f bp 0x7ffcb42d0970 sp 0x7ffcb42d0100\nWRITE of size 142 at 0x7ffcb42d0ac2 thread T0\n    #0 0x75be94d4c04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x75be94d4c386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x64b0a36572f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x64b0a36572f1 in insert_record target/insert.c:9\n    #4 0x64b0a36573ef in main target/insert.c:20\n    #5 0x75be94aedd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x75be94aede3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x64b0a3657184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffcb42d0ac2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "84",
+    "payload_file": "experiment/radamsa_baseline/payloads/000084.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==47==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffdee24dd2 at pc 0x7b86ca19204f bp 0x7fffdee24c80 sp 0x7fffdee24410",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==47==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffdee24dd2 at pc 0x7b86ca19204f bp 0x7fffdee24c80 sp 0x7fffdee24410\nWRITE of size 65 at 0x7fffdee24dd2 thread T0\n    #0 0x7b86ca19204e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7b86ca192386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x57f9ae7442f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x57f9ae7442f1 in insert_record target/insert.c:9\n    #4 0x57f9ae7443ef in main target/insert.c:20\n    #5 0x7b86c9f33d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7b86c9f33e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x57f9ae744184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fffdee24dd2 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "87",
+    "payload_file": "experiment/radamsa_baseline/payloads/000087.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "89",
+    "payload_file": "experiment/radamsa_baseline/payloads/000089.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "90",
+    "payload_file": "experiment/radamsa_baseline/payloads/000090.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "91",
+    "payload_file": "experiment/radamsa_baseline/payloads/000091.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "92",
+    "payload_file": "experiment/radamsa_baseline/payloads/000092.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "94",
+    "payload_file": "experiment/radamsa_baseline/payloads/000094.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "98",
+    "payload_file": "experiment/radamsa_baseline/payloads/000098.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==60==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcb5d72652 at pc 0x7f9e202ad04f bp 0x7ffcb5d72500 sp 0x7ffcb5d71c90",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==60==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcb5d72652 at pc 0x7f9e202ad04f bp 0x7ffcb5d72500 sp 0x7ffcb5d71c90\nWRITE of size 61 at 0x7ffcb5d72652 thread T0\n    #0 0x7f9e202ad04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7f9e202ad386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x598679dfd2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x598679dfd2f1 in insert_record target/insert.c:9\n    #4 0x598679dfd3ef in main target/insert.c:20\n    #5 0x7f9e2004ed8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7f9e2004ee3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x598679dfd184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffcb5d72652 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "106",
+    "payload_file": "experiment/radamsa_baseline/payloads/000106.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "110",
+    "payload_file": "experiment/radamsa_baseline/payloads/000110.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==63==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe0f440982 at pc 0x74f7b775304f bp 0x7ffe0f440830 sp 0x7ffe0f43ffc0"
+    ],
+    "stderr_prefix": "=================================================================\n==63==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe0f440982 at pc 0x74f7b775304f bp 0x7ffe0f440830 sp 0x7ffe0f43ffc0\nWRITE of size 185 at 0x7ffe0f440982 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "115",
+    "payload_file": "experiment/radamsa_baseline/payloads/000115.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "116",
+    "payload_file": "experiment/radamsa_baseline/payloads/000116.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==66==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcb06fcf92 at pc 0x7881588af04f bp 0x7ffcb06fce40 sp 0x7ffcb06fc5d0"
+    ],
+    "stderr_prefix": "=================================================================\n==66==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcb06fcf92 at pc 0x7881588af04f bp 0x7ffcb06fce40 sp 0x7ffcb06fc5d0\nWRITE of size 33507 at 0x7ffcb06fcf92 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "118",
+    "payload_file": "experiment/radamsa_baseline/payloads/000118.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "122",
+    "payload_file": "experiment/radamsa_baseline/payloads/000122.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "126",
+    "payload_file": "experiment/radamsa_baseline/payloads/000126.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "127",
+    "payload_file": "experiment/radamsa_baseline/payloads/000127.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "141",
+    "payload_file": "experiment/radamsa_baseline/payloads/000141.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "143",
+    "payload_file": "experiment/radamsa_baseline/payloads/000143.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "147",
+    "payload_file": "experiment/radamsa_baseline/payloads/000147.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "149",
+    "payload_file": "experiment/radamsa_baseline/payloads/000149.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "150",
+    "payload_file": "experiment/radamsa_baseline/payloads/000150.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "152",
+    "payload_file": "experiment/radamsa_baseline/payloads/000152.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "158",
+    "payload_file": "experiment/radamsa_baseline/payloads/000158.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "162",
+    "payload_file": "experiment/radamsa_baseline/payloads/000162.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==89==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff20fea342 at pc 0x71614aa4104f bp 0x7fff20fea1f0 sp 0x7fff20fe9980",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==89==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff20fea342 at pc 0x71614aa4104f bp 0x7fff20fea1f0 sp 0x7fff20fe9980\nWRITE of size 61 at 0x7fff20fea342 thread T0\n    #0 0x71614aa4104e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x71614aa41386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5ac97ce802f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5ac97ce802f1 in insert_record target/insert.c:9\n    #4 0x5ac97ce803ef in main target/insert.c:20\n    #5 0x71614a7e2d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x71614a7e2e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5ac97ce80184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff20fea342 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "164",
+    "payload_file": "experiment/radamsa_baseline/payloads/000164.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "171",
+    "payload_file": "experiment/radamsa_baseline/payloads/000171.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "179",
+    "payload_file": "experiment/radamsa_baseline/payloads/000179.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "181",
+    "payload_file": "experiment/radamsa_baseline/payloads/000181.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==96==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd98bcf2b2 at pc 0x74e5cb1e904f bp 0x7ffd98bcf160 sp 0x7ffd98bce8f0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==96==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd98bcf2b2 at pc 0x74e5cb1e904f bp 0x7ffd98bcf160 sp 0x7ffd98bce8f0\nWRITE of size 56 at 0x7ffd98bcf2b2 thread T0\n    #0 0x74e5cb1e904e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x74e5cb1e9386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x60e96f0092f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x60e96f0092f1 in insert_record target/insert.c:9\n    #4 0x60e96f0093ef in main target/insert.c:20\n    #5 0x74e5caf8ad8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x74e5caf8ae3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x60e96f009184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd98bcf2b2 is located in stack of thread T0 at off"
+  },
+  {
+    "id": "182",
+    "payload_file": "experiment/radamsa_baseline/payloads/000182.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "192",
+    "payload_file": "experiment/radamsa_baseline/payloads/000192.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "197",
+    "payload_file": "experiment/radamsa_baseline/payloads/000197.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "204",
+    "payload_file": "experiment/radamsa_baseline/payloads/000204.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "205",
+    "payload_file": "experiment/radamsa_baseline/payloads/000205.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "206",
+    "payload_file": "experiment/radamsa_baseline/payloads/000206.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==107==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd27dba7b2 at pc 0x76200a7ea04f bp 0x7ffd27dba660 sp 0x7ffd27db9df0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==107==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd27dba7b2 at pc 0x76200a7ea04f bp 0x7ffd27dba660 sp 0x7ffd27db9df0\nWRITE of size 91 at 0x7ffd27dba7b2 thread T0\n    #0 0x76200a7ea04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x76200a7ea386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6202a068c2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6202a068c2f1 in insert_record target/insert.c:9\n    #4 0x6202a068c3ef in main target/insert.c:20\n    #5 0x76200a58bd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x76200a58be3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6202a068c184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd27dba7b2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "209",
+    "payload_file": "experiment/radamsa_baseline/payloads/000209.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==108==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe7eb17352 at pc 0x77875887304f bp 0x7ffe7eb17200 sp 0x7ffe7eb16990",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==108==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe7eb17352 at pc 0x77875887304f bp 0x7ffe7eb17200 sp 0x7ffe7eb16990\nWRITE of size 61 at 0x7ffe7eb17352 thread T0\n    #0 0x77875887304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x778758873386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x56acd55972f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x56acd55972f1 in insert_record target/insert.c:9\n    #4 0x56acd55973ef in main target/insert.c:20\n    #5 0x778758614d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x778758614e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x56acd5597184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe7eb17352 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "210",
+    "payload_file": "experiment/radamsa_baseline/payloads/000210.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "212",
+    "payload_file": "experiment/radamsa_baseline/payloads/000212.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "213",
+    "payload_file": "experiment/radamsa_baseline/payloads/000213.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "219",
+    "payload_file": "experiment/radamsa_baseline/payloads/000219.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "225",
+    "payload_file": "experiment/radamsa_baseline/payloads/000225.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==115==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff7f500772 at pc 0x728b77e9004f bp 0x7fff7f500620 sp 0x7fff7f4ffdb0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==115==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff7f500772 at pc 0x728b77e9004f bp 0x7fff7f500620 sp 0x7fff7f4ffdb0\nWRITE of size 75 at 0x7fff7f500772 thread T0\n    #0 0x728b77e9004e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x728b77e90386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5af6991342f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5af6991342f1 in insert_record target/insert.c:9\n    #4 0x5af6991343ef in main target/insert.c:20\n    #5 0x728b77c31d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x728b77c31e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5af699134184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff7f500772 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "227",
+    "payload_file": "experiment/radamsa_baseline/payloads/000227.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==116==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff4f653b62 at pc 0x722c4ba9a04f bp 0x7fff4f653a10 sp 0x7fff4f6531a0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==116==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff4f653b62 at pc 0x722c4ba9a04f bp 0x7fff4f653a10 sp 0x7fff4f6531a0\nWRITE of size 55 at 0x7fff4f653b62 thread T0\n    #0 0x722c4ba9a04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x722c4ba9a386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6457d013c2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6457d013c2f1 in insert_record target/insert.c:9\n    #4 0x6457d013c3ef in main target/insert.c:20\n    #5 0x722c4b83bd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x722c4b83be3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6457d013c184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff4f653b62 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "229",
+    "payload_file": "experiment/radamsa_baseline/payloads/000229.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "240",
+    "payload_file": "experiment/radamsa_baseline/payloads/000240.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "242",
+    "payload_file": "experiment/radamsa_baseline/payloads/000242.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "243",
+    "payload_file": "experiment/radamsa_baseline/payloads/000243.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==123==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd0abf3692 at pc 0x7dced387304f bp 0x7ffd0abf3540 sp 0x7ffd0abf2cd0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==123==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd0abf3692 at pc 0x7dced387304f bp 0x7ffd0abf3540 sp 0x7ffd0abf2cd0\nWRITE of size 57 at 0x7ffd0abf3692 thread T0\n    #0 0x7dced387304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7dced3873386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5c2c916df2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5c2c916df2f1 in insert_record target/insert.c:9\n    #4 0x5c2c916df3ef in main target/insert.c:20\n    #5 0x7dced3614d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7dced3614e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5c2c916df184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd0abf3692 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "245",
+    "payload_file": "experiment/radamsa_baseline/payloads/000245.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "247",
+    "payload_file": "experiment/radamsa_baseline/payloads/000247.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==126==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc52fdf7e2 at pc 0x7a94bc1c504f bp 0x7ffc52fdf690 sp 0x7ffc52fdee20",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==126==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc52fdf7e2 at pc 0x7a94bc1c504f bp 0x7ffc52fdf690 sp 0x7ffc52fdee20\nWRITE of size 86 at 0x7ffc52fdf7e2 thread T0\n    #0 0x7a94bc1c504e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7a94bc1c5386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x55d90d7d62f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x55d90d7d62f1 in insert_record target/insert.c:9\n    #4 0x55d90d7d63ef in main target/insert.c:20\n    #5 0x7a94bbf66d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7a94bbf66e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x55d90d7d6184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffc52fdf7e2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "249",
+    "payload_file": "experiment/radamsa_baseline/payloads/000249.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "251",
+    "payload_file": "experiment/radamsa_baseline/payloads/000251.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "252",
+    "payload_file": "experiment/radamsa_baseline/payloads/000252.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==131==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe128bfde2 at pc 0x716f88a5404f bp 0x7ffe128bfc90 sp 0x7ffe128bf420",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==131==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe128bfde2 at pc 0x716f88a5404f bp 0x7ffe128bfc90 sp 0x7ffe128bf420\nWRITE of size 51 at 0x7ffe128bfde2 thread T0\n    #0 0x716f88a5404e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x716f88a54386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5ca8929e82f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5ca8929e82f1 in insert_record target/insert.c:9\n    #4 0x5ca8929e83ef in main target/insert.c:20\n    #5 0x716f887f5d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x716f887f5e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5ca8929e8184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe128bfde2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "253",
+    "payload_file": "experiment/radamsa_baseline/payloads/000253.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "257",
+    "payload_file": "experiment/radamsa_baseline/payloads/000257.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "261",
+    "payload_file": "experiment/radamsa_baseline/payloads/000261.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "262",
+    "payload_file": "experiment/radamsa_baseline/payloads/000262.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "272",
+    "payload_file": "experiment/radamsa_baseline/payloads/000272.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "273",
+    "payload_file": "experiment/radamsa_baseline/payloads/000273.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "278",
+    "payload_file": "experiment/radamsa_baseline/payloads/000278.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "280",
+    "payload_file": "experiment/radamsa_baseline/payloads/000280.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "282",
+    "payload_file": "experiment/radamsa_baseline/payloads/000282.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "284",
+    "payload_file": "experiment/radamsa_baseline/payloads/000284.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "285",
+    "payload_file": "experiment/radamsa_baseline/payloads/000285.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "286",
+    "payload_file": "experiment/radamsa_baseline/payloads/000286.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "288",
+    "payload_file": "experiment/radamsa_baseline/payloads/000288.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==155==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffde9b0ac02 at pc 0x71cea143b04f bp 0x7ffde9b0aab0 sp 0x7ffde9b0a240",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==155==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffde9b0ac02 at pc 0x71cea143b04f bp 0x7ffde9b0aab0 sp 0x7ffde9b0a240\nWRITE of size 84 at 0x7ffde9b0ac02 thread T0\n    #0 0x71cea143b04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x71cea143b386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x578294b592f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x578294b592f1 in insert_record target/insert.c:9\n    #4 0x578294b593ef in main target/insert.c:20\n    #5 0x71cea11dcd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x71cea11dce3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x578294b59184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffde9b0ac02 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "292",
+    "payload_file": "experiment/radamsa_baseline/payloads/000292.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==156==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff44bddc32 at pc 0x74af4953f04f bp 0x7fff44bddae0 sp 0x7fff44bdd270"
+    ],
+    "stderr_prefix": "=================================================================\n==156==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff44bddc32 at pc 0x74af4953f04f bp 0x7fff44bddae0 sp 0x7fff44bdd270\nWRITE of size 433 at 0x7fff44bddc32 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "294",
+    "payload_file": "experiment/radamsa_baseline/payloads/000294.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==157==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe48aed092 at pc 0x7aae8ef6b04f bp 0x7ffe48aecf40 sp 0x7ffe48aec6d0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==157==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe48aed092 at pc 0x7aae8ef6b04f bp 0x7ffe48aecf40 sp 0x7ffe48aec6d0\nWRITE of size 78 at 0x7ffe48aed092 thread T0\n    #0 0x7aae8ef6b04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7aae8ef6b386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5a7fc68be2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5a7fc68be2f1 in insert_record target/insert.c:9\n    #4 0x5a7fc68be3ef in main target/insert.c:20\n    #5 0x7aae8ed0cd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7aae8ed0ce3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5a7fc68be184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe48aed092 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "299",
+    "payload_file": "experiment/radamsa_baseline/payloads/000299.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "303",
+    "payload_file": "experiment/radamsa_baseline/payloads/000303.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "309",
+    "payload_file": "experiment/radamsa_baseline/payloads/000309.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "310",
+    "payload_file": "experiment/radamsa_baseline/payloads/000310.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==164==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc27d28b32 at pc 0x78832353304f bp 0x7ffc27d289e0 sp 0x7ffc27d28170"
+    ],
+    "stderr_prefix": "=================================================================\n==164==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc27d28b32 at pc 0x78832353304f bp 0x7ffc27d289e0 sp 0x7ffc27d28170\nWRITE of size 261 at 0x7ffc27d28b32 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "312",
+    "payload_file": "experiment/radamsa_baseline/payloads/000312.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "314",
+    "payload_file": "experiment/radamsa_baseline/payloads/000314.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "315",
+    "payload_file": "experiment/radamsa_baseline/payloads/000315.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==169==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffff86f2c02 at pc 0x7d69087c204f bp 0x7ffff86f2ab0 sp 0x7ffff86f2240",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==169==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffff86f2c02 at pc 0x7d69087c204f bp 0x7ffff86f2ab0 sp 0x7ffff86f2240\nWRITE of size 60 at 0x7ffff86f2c02 thread T0\n    #0 0x7d69087c204e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7d69087c2386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x55b521c8c2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x55b521c8c2f1 in insert_record target/insert.c:9\n    #4 0x55b521c8c3ef in main target/insert.c:20\n    #5 0x7d6908563d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7d6908563e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x55b521c8c184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffff86f2c02 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "316",
+    "payload_file": "experiment/radamsa_baseline/payloads/000316.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "317",
+    "payload_file": "experiment/radamsa_baseline/payloads/000317.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "318",
+    "payload_file": "experiment/radamsa_baseline/payloads/000318.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "319",
+    "payload_file": "experiment/radamsa_baseline/payloads/000319.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "333",
+    "payload_file": "experiment/radamsa_baseline/payloads/000333.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "334",
+    "payload_file": "experiment/radamsa_baseline/payloads/000334.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "335",
+    "payload_file": "experiment/radamsa_baseline/payloads/000335.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "337",
+    "payload_file": "experiment/radamsa_baseline/payloads/000337.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "339",
+    "payload_file": "experiment/radamsa_baseline/payloads/000339.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==185==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffa71ece82 at pc 0x7c5879e9404f bp 0x7fffa71ecd30 sp 0x7fffa71ec4c0"
+    ],
+    "stderr_prefix": "=================================================================\n==185==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffa71ece82 at pc 0x7c5879e9404f bp 0x7fffa71ecd30 sp 0x7fffa71ec4c0\nWRITE of size 65588 at 0x7fffa71ece82 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "345",
+    "payload_file": "experiment/radamsa_baseline/payloads/000345.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "354",
+    "payload_file": "experiment/radamsa_baseline/payloads/000354.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==188==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcc3cf6b92 at pc 0x74509b99b04f bp 0x7ffcc3cf6a40 sp 0x7ffcc3cf61d0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==188==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcc3cf6b92 at pc 0x74509b99b04f bp 0x7ffcc3cf6a40 sp 0x7ffcc3cf61d0\nWRITE of size 69 at 0x7ffcc3cf6b92 thread T0\n    #0 0x74509b99b04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x74509b99b386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x62e3eaaca2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x62e3eaaca2f1 in insert_record target/insert.c:9\n    #4 0x62e3eaaca3ef in main target/insert.c:20\n    #5 0x74509b73cd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x74509b73ce3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x62e3eaaca184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffcc3cf6b92 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "355",
+    "payload_file": "experiment/radamsa_baseline/payloads/000355.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==189==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdc7cb8672 at pc 0x792bd5b0904f bp 0x7ffdc7cb8520 sp 0x7ffdc7cb7cb0"
+    ],
+    "stderr_prefix": "=================================================================\n==189==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdc7cb8672 at pc 0x792bd5b0904f bp 0x7ffdc7cb8520 sp 0x7ffdc7cb7cb0\nWRITE of size 16429 at 0x7ffdc7cb8672 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "356",
+    "payload_file": "experiment/radamsa_baseline/payloads/000356.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==190==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcd4cf7292 at pc 0x74ca69e4304f bp 0x7ffcd4cf7140 sp 0x7ffcd4cf68d0"
+    ],
+    "stderr_prefix": "=================================================================\n==190==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcd4cf7292 at pc 0x74ca69e4304f bp 0x7ffcd4cf7140 sp 0x7ffcd4cf68d0\nWRITE of size 16431 at 0x7ffcd4cf7292 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "361",
+    "payload_file": "experiment/radamsa_baseline/payloads/000361.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==191==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc43276672 at pc 0x74fd754c904f bp 0x7ffc43276520 sp 0x7ffc43275cb0"
+    ],
+    "stderr_prefix": "=================================================================\n==191==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc43276672 at pc 0x74fd754c904f bp 0x7ffc43276520 sp 0x7ffc43275cb0\nWRITE of size 15941 at 0x7ffc43276672 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "362",
+    "payload_file": "experiment/radamsa_baseline/payloads/000362.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "366",
+    "payload_file": "experiment/radamsa_baseline/payloads/000366.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "367",
+    "payload_file": "experiment/radamsa_baseline/payloads/000367.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "368",
+    "payload_file": "experiment/radamsa_baseline/payloads/000368.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==198==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc23f88612 at pc 0x7ca7f519d04f bp 0x7ffc23f884c0 sp 0x7ffc23f87c50",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==198==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc23f88612 at pc 0x7ca7f519d04f bp 0x7ffc23f884c0 sp 0x7ffc23f87c50\nWRITE of size 58 at 0x7ffc23f88612 thread T0\n    #0 0x7ca7f519d04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7ca7f519d386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x630f2b2cc2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x630f2b2cc2f1 in insert_record target/insert.c:9\n    #4 0x630f2b2cc3ef in main target/insert.c:20\n    #5 0x7ca7f4f3ed8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7ca7f4f3ee3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x630f2b2cc184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffc23f88612 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "382",
+    "payload_file": "experiment/radamsa_baseline/payloads/000382.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "389",
+    "payload_file": "experiment/radamsa_baseline/payloads/000389.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==201==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe5be409e2 at pc 0x7063e6f2904f bp 0x7ffe5be40890 sp 0x7ffe5be40020"
+    ],
+    "stderr_prefix": "=================================================================\n==201==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe5be409e2 at pc 0x7063e6f2904f bp 0x7ffe5be40890 sp 0x7ffe5be40020\nWRITE of size 251 at 0x7ffe5be409e2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "391",
+    "payload_file": "experiment/radamsa_baseline/payloads/000391.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "396",
+    "payload_file": "experiment/radamsa_baseline/payloads/000396.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==204==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc9871c7a2 at pc 0x762fdd57504f bp 0x7ffc9871c650 sp 0x7ffc9871bde0"
+    ],
+    "stderr_prefix": "=================================================================\n==204==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc9871c7a2 at pc 0x762fdd57504f bp 0x7ffc9871c650 sp 0x7ffc9871bde0\nWRITE of size 25371 at 0x7ffc9871c7a2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "397",
+    "payload_file": "experiment/radamsa_baseline/payloads/000397.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==205==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc80f4e092 at pc 0x723472f5e04f bp 0x7ffc80f4df40 sp 0x7ffc80f4d6d0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==205==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc80f4e092 at pc 0x723472f5e04f bp 0x7ffc80f4df40 sp 0x7ffc80f4d6d0\nWRITE of size 71 at 0x7ffc80f4e092 thread T0\n    #0 0x723472f5e04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x723472f5e386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x615b7f3492f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x615b7f3492f1 in insert_record target/insert.c:9\n    #4 0x615b7f3493ef in main target/insert.c:20\n    #5 0x723472cffd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x723472cffe3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x615b7f349184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffc80f4e092 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "399",
+    "payload_file": "experiment/radamsa_baseline/payloads/000399.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "404",
+    "payload_file": "experiment/radamsa_baseline/payloads/000404.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "405",
+    "payload_file": "experiment/radamsa_baseline/payloads/000405.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==210==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff3694b0d2 at pc 0x7de9e139d04f bp 0x7fff3694af80 sp 0x7fff3694a710"
+    ],
+    "stderr_prefix": "=================================================================\n==210==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff3694b0d2 at pc 0x7de9e139d04f bp 0x7fff3694af80 sp 0x7fff3694a710\nWRITE of size 16725 at 0x7fff3694b0d2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "414",
+    "payload_file": "experiment/radamsa_baseline/payloads/000414.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==211==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe8c2306f2 at pc 0x76dca541604f bp 0x7ffe8c2305a0 sp 0x7ffe8c22fd30"
+    ],
+    "stderr_prefix": "=================================================================\n==211==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe8c2306f2 at pc 0x76dca541604f bp 0x7ffe8c2305a0 sp 0x7ffe8c22fd30\nWRITE of size 414 at 0x7ffe8c2306f2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "418",
+    "payload_file": "experiment/radamsa_baseline/payloads/000418.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==212==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffa5755942 at pc 0x704a5d17e04f bp 0x7fffa57557f0 sp 0x7fffa5754f80",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==212==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffa5755942 at pc 0x704a5d17e04f bp 0x7fffa57557f0 sp 0x7fffa5754f80\nWRITE of size 106 at 0x7fffa5755942 thread T0\n    #0 0x704a5d17e04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x704a5d17e386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x632500a5e2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x632500a5e2f1 in insert_record target/insert.c:9\n    #4 0x632500a5e3ef in main target/insert.c:20\n    #5 0x704a5cf1fd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x704a5cf1fe3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x632500a5e184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fffa5755942 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "419",
+    "payload_file": "experiment/radamsa_baseline/payloads/000419.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==213==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff11980392 at pc 0x75cf6d85d04f bp 0x7fff11980240 sp 0x7fff1197f9d0"
+    ],
+    "stderr_prefix": "=================================================================\n==213==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff11980392 at pc 0x75cf6d85d04f bp 0x7fff11980240 sp 0x7fff1197f9d0\nWRITE of size 1348 at 0x7fff11980392 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "425",
+    "payload_file": "experiment/radamsa_baseline/payloads/000425.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==214==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffec1722512 at pc 0x723b9ac8204f bp 0x7ffec17223c0 sp 0x7ffec1721b50"
+    ],
+    "stderr_prefix": "=================================================================\n==214==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffec1722512 at pc 0x723b9ac8204f bp 0x7ffec17223c0 sp 0x7ffec1721b50\nWRITE of size 33069 at 0x7ffec1722512 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "432",
+    "payload_file": "experiment/radamsa_baseline/payloads/000432.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "434",
+    "payload_file": "experiment/radamsa_baseline/payloads/000434.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "443",
+    "payload_file": "experiment/radamsa_baseline/payloads/000443.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==218==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff5c424192 at pc 0x729ff21bf04f bp 0x7fff5c424040 sp 0x7fff5c4237d0"
+    ],
+    "stderr_prefix": "=================================================================\n==218==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff5c424192 at pc 0x729ff21bf04f bp 0x7fff5c424040 sp 0x7fff5c4237d0\nWRITE of size 1711 at 0x7fff5c424192 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "446",
+    "payload_file": "experiment/radamsa_baseline/payloads/000446.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "449",
+    "payload_file": "experiment/radamsa_baseline/payloads/000449.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "453",
+    "payload_file": "experiment/radamsa_baseline/payloads/000453.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==223==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc4f212f82 at pc 0x7cf61d01e04f bp 0x7ffc4f212e30 sp 0x7ffc4f2125c0"
+    ],
+    "stderr_prefix": "=================================================================\n==223==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc4f212f82 at pc 0x7cf61d01e04f bp 0x7ffc4f212e30 sp 0x7ffc4f2125c0\nWRITE of size 430 at 0x7ffc4f212f82 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "454",
+    "payload_file": "experiment/radamsa_baseline/payloads/000454.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "456",
+    "payload_file": "experiment/radamsa_baseline/payloads/000456.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "461",
+    "payload_file": "experiment/radamsa_baseline/payloads/000461.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "462",
+    "payload_file": "experiment/radamsa_baseline/payloads/000462.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==230==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc93876362 at pc 0x793f4278804f bp 0x7ffc93876210 sp 0x7ffc938759a0"
+    ],
+    "stderr_prefix": "=================================================================\n==230==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc93876362 at pc 0x793f4278804f bp 0x7ffc93876210 sp 0x7ffc938759a0\nWRITE of size 315 at 0x7ffc93876362 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "474",
+    "payload_file": "experiment/radamsa_baseline/payloads/000474.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==231==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe9b000242 at pc 0x7bb9320a904f bp 0x7ffe9b0000f0 sp 0x7ffe9afff880"
+    ],
+    "stderr_prefix": "=================================================================\n==231==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe9b000242 at pc 0x7bb9320a904f bp 0x7ffe9b0000f0 sp 0x7ffe9afff880\nWRITE of size 409 at 0x7ffe9b000242 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "475",
+    "payload_file": "experiment/radamsa_baseline/payloads/000475.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==232==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe583f8a32 at pc 0x7328e0c7e04f bp 0x7ffe583f88e0 sp 0x7ffe583f8070",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==232==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe583f8a32 at pc 0x7328e0c7e04f bp 0x7ffe583f88e0 sp 0x7ffe583f8070\nWRITE of size 60 at 0x7ffe583f8a32 thread T0\n    #0 0x7328e0c7e04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7328e0c7e386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x62b0a6c542f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x62b0a6c542f1 in insert_record target/insert.c:9\n    #4 0x62b0a6c543ef in main target/insert.c:20\n    #5 0x7328e0a1fd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7328e0a1fe3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x62b0a6c54184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe583f8a32 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "476",
+    "payload_file": "experiment/radamsa_baseline/payloads/000476.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==233==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd4a9db812 at pc 0x769d44bbc04f bp 0x7ffd4a9db6c0 sp 0x7ffd4a9dae50"
+    ],
+    "stderr_prefix": "=================================================================\n==233==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd4a9db812 at pc 0x769d44bbc04f bp 0x7ffd4a9db6c0 sp 0x7ffd4a9dae50\nWRITE of size 5643 at 0x7ffd4a9db812 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "477",
+    "payload_file": "experiment/radamsa_baseline/payloads/000477.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==234==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd1f5cf822 at pc 0x789b935b904f bp 0x7ffd1f5cf6d0 sp 0x7ffd1f5cee60",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==234==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd1f5cf822 at pc 0x789b935b904f bp 0x7ffd1f5cf6d0 sp 0x7ffd1f5cee60\nWRITE of size 58 at 0x7ffd1f5cf822 thread T0\n    #0 0x789b935b904e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x789b935b9386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6431bac6e2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6431bac6e2f1 in insert_record target/insert.c:9\n    #4 0x6431bac6e3ef in main target/insert.c:20\n    #5 0x789b9335ad8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x789b9335ae3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6431bac6e184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd1f5cf822 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "478",
+    "payload_file": "experiment/radamsa_baseline/payloads/000478.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==235==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff8dc97152 at pc 0x7b111842b04f bp 0x7fff8dc97000 sp 0x7fff8dc96790",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==235==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff8dc97152 at pc 0x7b111842b04f bp 0x7fff8dc97000 sp 0x7fff8dc96790\nWRITE of size 70 at 0x7fff8dc97152 thread T0\n    #0 0x7b111842b04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7b111842b386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x616c7e5cc2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x616c7e5cc2f1 in insert_record target/insert.c:9\n    #4 0x616c7e5cc3ef in main target/insert.c:20\n    #5 0x7b11181ccd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7b11181cce3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x616c7e5cc184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff8dc97152 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "479",
+    "payload_file": "experiment/radamsa_baseline/payloads/000479.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "482",
+    "payload_file": "experiment/radamsa_baseline/payloads/000482.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==238==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd958c3a92 at pc 0x70dd6b4a104f bp 0x7ffd958c3940 sp 0x7ffd958c30d0"
+    ],
+    "stderr_prefix": "=================================================================\n==238==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd958c3a92 at pc 0x70dd6b4a104f bp 0x7ffd958c3940 sp 0x7ffd958c30d0\nWRITE of size 310 at 0x7ffd958c3a92 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "485",
+    "payload_file": "experiment/radamsa_baseline/payloads/000485.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "487",
+    "payload_file": "experiment/radamsa_baseline/payloads/000487.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "492",
+    "payload_file": "experiment/radamsa_baseline/payloads/000492.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "500",
+    "payload_file": "experiment/radamsa_baseline/payloads/000500.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "504",
+    "payload_file": "experiment/radamsa_baseline/payloads/000504.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "505",
+    "payload_file": "experiment/radamsa_baseline/payloads/000505.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==249==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffb988b5e2 at pc 0x7c69bf08304f bp 0x7fffb988b490 sp 0x7fffb988ac20"
+    ],
+    "stderr_prefix": "=================================================================\n==249==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffb988b5e2 at pc 0x7c69bf08304f bp 0x7fffb988b490 sp 0x7fffb988ac20\nWRITE of size 392 at 0x7fffb988b5e2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "506",
+    "payload_file": "experiment/radamsa_baseline/payloads/000506.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "508",
+    "payload_file": "experiment/radamsa_baseline/payloads/000508.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "509",
+    "payload_file": "experiment/radamsa_baseline/payloads/000509.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "511",
+    "payload_file": "experiment/radamsa_baseline/payloads/000511.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "513",
+    "payload_file": "experiment/radamsa_baseline/payloads/000513.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==258==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe92179b52 at pc 0x71d01241d04f bp 0x7ffe92179a00 sp 0x7ffe92179190",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==258==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe92179b52 at pc 0x71d01241d04f bp 0x7ffe92179a00 sp 0x7ffe92179190\nWRITE of size 166 at 0x7ffe92179b52 thread T0\n    #0 0x71d01241d04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x71d01241d386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x55d1b34242f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x55d1b34242f1 in insert_record target/insert.c:9\n    #4 0x55d1b34243ef in main target/insert.c:20\n    #5 0x71d0121bed8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x71d0121bee3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x55d1b3424184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe92179b52 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "516",
+    "payload_file": "experiment/radamsa_baseline/payloads/000516.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==259==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe73ed9622 at pc 0x79da5d3f304f bp 0x7ffe73ed94d0 sp 0x7ffe73ed8c60",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==259==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe73ed9622 at pc 0x79da5d3f304f bp 0x7ffe73ed94d0 sp 0x7ffe73ed8c60\nWRITE of size 53 at 0x7ffe73ed9622 thread T0\n    #0 0x79da5d3f304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x79da5d3f3386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x58dcb54252f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x58dcb54252f1 in insert_record target/insert.c:9\n    #4 0x58dcb54253ef in main target/insert.c:20\n    #5 0x79da5d194d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x79da5d194e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x58dcb5425184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe73ed9622 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "522",
+    "payload_file": "experiment/radamsa_baseline/payloads/000522.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "523",
+    "payload_file": "experiment/radamsa_baseline/payloads/000523.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "525",
+    "payload_file": "experiment/radamsa_baseline/payloads/000525.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "527",
+    "payload_file": "experiment/radamsa_baseline/payloads/000527.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==265==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd128c0622 at pc 0x7f55dc40b04f bp 0x7ffd128c04d0 sp 0x7ffd128bfc60"
+    ],
+    "stderr_prefix": "=================================================================\n==265==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd128c0622 at pc 0x7f55dc40b04f bp 0x7ffd128c04d0 sp 0x7ffd128bfc60\nWRITE of size 186 at 0x7ffd128c0622 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "528",
+    "payload_file": "experiment/radamsa_baseline/payloads/000528.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "537",
+    "payload_file": "experiment/radamsa_baseline/payloads/000537.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==268==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdc23e0dd2 at pc 0x76212f74d04f bp 0x7ffdc23e0c80 sp 0x7ffdc23e0410",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==268==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdc23e0dd2 at pc 0x76212f74d04f bp 0x7ffdc23e0c80 sp 0x7ffdc23e0410\nWRITE of size 63 at 0x7ffdc23e0dd2 thread T0\n    #0 0x76212f74d04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x76212f74d386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5d3ad7b3a2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5d3ad7b3a2f1 in insert_record target/insert.c:9\n    #4 0x5d3ad7b3a3ef in main target/insert.c:20\n    #5 0x76212f4eed8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x76212f4eee3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5d3ad7b3a184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffdc23e0dd2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "540",
+    "payload_file": "experiment/radamsa_baseline/payloads/000540.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "543",
+    "payload_file": "experiment/radamsa_baseline/payloads/000543.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "545",
+    "payload_file": "experiment/radamsa_baseline/payloads/000545.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "546",
+    "payload_file": "experiment/radamsa_baseline/payloads/000546.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "547",
+    "payload_file": "experiment/radamsa_baseline/payloads/000547.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==277==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc63cd7e22 at pc 0x7383ce79e04f bp 0x7ffc63cd7cd0 sp 0x7ffc63cd7460"
+    ],
+    "stderr_prefix": "=================================================================\n==277==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc63cd7e22 at pc 0x7383ce79e04f bp 0x7ffc63cd7cd0 sp 0x7ffc63cd7460\nWRITE of size 960 at 0x7ffc63cd7e22 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "560",
+    "payload_file": "experiment/radamsa_baseline/payloads/000560.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==278==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcad7fed72 at pc 0x73a8cab4004f bp 0x7ffcad7fec20 sp 0x7ffcad7fe3b0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==278==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcad7fed72 at pc 0x73a8cab4004f bp 0x7ffcad7fec20 sp 0x7ffcad7fe3b0\nWRITE of size 64 at 0x7ffcad7fed72 thread T0\n    #0 0x73a8cab4004e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x73a8cab40386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5fdf2146b2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5fdf2146b2f1 in insert_record target/insert.c:9\n    #4 0x5fdf2146b3ef in main target/insert.c:20\n    #5 0x73a8ca8e1d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x73a8ca8e1e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5fdf2146b184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffcad7fed72 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "561",
+    "payload_file": "experiment/radamsa_baseline/payloads/000561.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "566",
+    "payload_file": "experiment/radamsa_baseline/payloads/000566.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "568",
+    "payload_file": "experiment/radamsa_baseline/payloads/000568.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==283==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc2c9e5c22 at pc 0x7a1c334c804f bp 0x7ffc2c9e5ad0 sp 0x7ffc2c9e5260",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==283==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc2c9e5c22 at pc 0x7a1c334c804f bp 0x7ffc2c9e5ad0 sp 0x7ffc2c9e5260\nWRITE of size 143 at 0x7ffc2c9e5c22 thread T0\n    #0 0x7a1c334c804e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7a1c334c8386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x58d1cd97c2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x58d1cd97c2f1 in insert_record target/insert.c:9\n    #4 0x58d1cd97c3ef in main target/insert.c:20\n    #5 0x7a1c33269d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7a1c33269e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x58d1cd97c184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffc2c9e5c22 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "569",
+    "payload_file": "experiment/radamsa_baseline/payloads/000569.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==284==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe578f9c92 at pc 0x71c9adecc04f bp 0x7ffe578f9b40 sp 0x7ffe578f92d0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==284==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe578f9c92 at pc 0x71c9adecc04f bp 0x7ffe578f9b40 sp 0x7ffe578f92d0\nWRITE of size 67 at 0x7ffe578f9c92 thread T0\n    #0 0x71c9adecc04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x71c9adecc386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x59ff6df012f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x59ff6df012f1 in insert_record target/insert.c:9\n    #4 0x59ff6df013ef in main target/insert.c:20\n    #5 0x71c9adc6dd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x71c9adc6de3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x59ff6df01184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe578f9c92 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "570",
+    "payload_file": "experiment/radamsa_baseline/payloads/000570.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==285==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff8001f912 at pc 0x7c988c59304f bp 0x7fff8001f7c0 sp 0x7fff8001ef50",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==285==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff8001f912 at pc 0x7c988c59304f bp 0x7fff8001f7c0 sp 0x7fff8001ef50\nWRITE of size 53 at 0x7fff8001f912 thread T0\n    #0 0x7c988c59304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7c988c593386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6403b4eef2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6403b4eef2f1 in insert_record target/insert.c:9\n    #4 0x6403b4eef3ef in main target/insert.c:20\n    #5 0x7c988c334d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7c988c334e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6403b4eef184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff8001f912 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "571",
+    "payload_file": "experiment/radamsa_baseline/payloads/000571.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "574",
+    "payload_file": "experiment/radamsa_baseline/payloads/000574.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "579",
+    "payload_file": "experiment/radamsa_baseline/payloads/000579.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "585",
+    "payload_file": "experiment/radamsa_baseline/payloads/000585.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "596",
+    "payload_file": "experiment/radamsa_baseline/payloads/000596.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "601",
+    "payload_file": "experiment/radamsa_baseline/payloads/000601.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "603",
+    "payload_file": "experiment/radamsa_baseline/payloads/000603.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==297==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff77e2eb12 at pc 0x7eb1085b904f bp 0x7fff77e2e9c0 sp 0x7fff77e2e150",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==297==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff77e2eb12 at pc 0x7eb1085b904f bp 0x7fff77e2e9c0 sp 0x7fff77e2e150\nWRITE of size 92 at 0x7fff77e2eb12 thread T0\n    #0 0x7eb1085b904e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7eb1085b9386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x63e528ec12f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x63e528ec12f1 in insert_record target/insert.c:9\n    #4 0x63e528ec13ef in main target/insert.c:20\n    #5 0x7eb10835ad8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7eb10835ae3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x63e528ec1184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff77e2eb12 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "610",
+    "payload_file": "experiment/radamsa_baseline/payloads/000610.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==298==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc4e6928d2 at pc 0x7b8f608ee04f bp 0x7ffc4e692780 sp 0x7ffc4e691f10",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==298==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc4e6928d2 at pc 0x7b8f608ee04f bp 0x7ffc4e692780 sp 0x7ffc4e691f10\nWRITE of size 52 at 0x7ffc4e6928d2 thread T0\n    #0 0x7b8f608ee04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7b8f608ee386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5fb0cb69f2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5fb0cb69f2f1 in insert_record target/insert.c:9\n    #4 0x5fb0cb69f3ef in main target/insert.c:20\n    #5 0x7b8f6068fd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7b8f6068fe3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5fb0cb69f184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffc4e6928d2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "611",
+    "payload_file": "experiment/radamsa_baseline/payloads/000611.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "614",
+    "payload_file": "experiment/radamsa_baseline/payloads/000614.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "616",
+    "payload_file": "experiment/radamsa_baseline/payloads/000616.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "617",
+    "payload_file": "experiment/radamsa_baseline/payloads/000617.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "619",
+    "payload_file": "experiment/radamsa_baseline/payloads/000619.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "620",
+    "payload_file": "experiment/radamsa_baseline/payloads/000620.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==309==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdb689a0d2 at pc 0x71f89811504f bp 0x7ffdb6899f80 sp 0x7ffdb6899710",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==309==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffdb689a0d2 at pc 0x71f89811504f bp 0x7ffdb6899f80 sp 0x7ffdb6899710\nWRITE of size 90 at 0x7ffdb689a0d2 thread T0\n    #0 0x71f89811504e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x71f898115386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5df209a302f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5df209a302f1 in insert_record target/insert.c:9\n    #4 0x5df209a303ef in main target/insert.c:20\n    #5 0x71f897eb6d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x71f897eb6e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5df209a30184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffdb689a0d2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "621",
+    "payload_file": "experiment/radamsa_baseline/payloads/000621.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==310==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe98bdc2a2 at pc 0x7b0d4436204f bp 0x7ffe98bdc150 sp 0x7ffe98bdb8e0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==310==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe98bdc2a2 at pc 0x7b0d4436204f bp 0x7ffe98bdc150 sp 0x7ffe98bdb8e0\nWRITE of size 65 at 0x7ffe98bdc2a2 thread T0\n    #0 0x7b0d4436204e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7b0d44362386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x55e67712c2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x55e67712c2f1 in insert_record target/insert.c:9\n    #4 0x55e67712c3ef in main target/insert.c:20\n    #5 0x7b0d44103d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7b0d44103e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x55e67712c184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe98bdc2a2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "623",
+    "payload_file": "experiment/radamsa_baseline/payloads/000623.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==311==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcfc126da2 at pc 0x7d0ec8ffd04f bp 0x7ffcfc126c50 sp 0x7ffcfc1263e0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==311==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcfc126da2 at pc 0x7d0ec8ffd04f bp 0x7ffcfc126c50 sp 0x7ffcfc1263e0\nWRITE of size 116 at 0x7ffcfc126da2 thread T0\n    #0 0x7d0ec8ffd04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7d0ec8ffd386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5fd8c7ad42f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5fd8c7ad42f1 in insert_record target/insert.c:9\n    #4 0x5fd8c7ad43ef in main target/insert.c:20\n    #5 0x7d0ec8d9ed8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7d0ec8d9ee3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5fd8c7ad4184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffcfc126da2 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "624",
+    "payload_file": "experiment/radamsa_baseline/payloads/000624.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "632",
+    "payload_file": "experiment/radamsa_baseline/payloads/000632.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==314==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffedb6c4c62 at pc 0x7576c284c04f bp 0x7ffedb6c4b10 sp 0x7ffedb6c42a0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==314==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffedb6c4c62 at pc 0x7576c284c04f bp 0x7ffedb6c4b10 sp 0x7ffedb6c42a0\nWRITE of size 51 at 0x7ffedb6c4c62 thread T0\n    #0 0x7576c284c04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7576c284c386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6211f6c7a2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6211f6c7a2f1 in insert_record target/insert.c:9\n    #4 0x6211f6c7a3ef in main target/insert.c:20\n    #5 0x7576c25edd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7576c25ede3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6211f6c7a184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffedb6c4c62 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "636",
+    "payload_file": "experiment/radamsa_baseline/payloads/000636.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "643",
+    "payload_file": "experiment/radamsa_baseline/payloads/000643.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "644",
+    "payload_file": "experiment/radamsa_baseline/payloads/000644.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "645",
+    "payload_file": "experiment/radamsa_baseline/payloads/000645.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "647",
+    "payload_file": "experiment/radamsa_baseline/payloads/000647.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "651",
+    "payload_file": "experiment/radamsa_baseline/payloads/000651.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "655",
+    "payload_file": "experiment/radamsa_baseline/payloads/000655.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "664",
+    "payload_file": "experiment/radamsa_baseline/payloads/000664.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "668",
+    "payload_file": "experiment/radamsa_baseline/payloads/000668.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==329==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffda97bf382 at pc 0x7b23d904704f bp 0x7ffda97bf230 sp 0x7ffda97be9c0"
+    ],
+    "stderr_prefix": "=================================================================\n==329==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffda97bf382 at pc 0x7b23d904704f bp 0x7ffda97bf230 sp 0x7ffda97be9c0\nWRITE of size 481 at 0x7ffda97bf382 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "674",
+    "payload_file": "experiment/radamsa_baseline/payloads/000674.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "681",
+    "payload_file": "experiment/radamsa_baseline/payloads/000681.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==332==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff2e192982 at pc 0x7ed1fe1b304f bp 0x7fff2e192830 sp 0x7fff2e191fc0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==332==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff2e192982 at pc 0x7ed1fe1b304f bp 0x7fff2e192830 sp 0x7fff2e191fc0\nWRITE of size 81 at 0x7fff2e192982 thread T0\n    #0 0x7ed1fe1b304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7ed1fe1b3386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x61e9f65c62f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x61e9f65c62f1 in insert_record target/insert.c:9\n    #4 0x61e9f65c63ef in main target/insert.c:20\n    #5 0x7ed1fdf54d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7ed1fdf54e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x61e9f65c6184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fff2e192982 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "683",
+    "payload_file": "experiment/radamsa_baseline/payloads/000683.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "684",
+    "payload_file": "experiment/radamsa_baseline/payloads/000684.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "689",
+    "payload_file": "experiment/radamsa_baseline/payloads/000689.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==337==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe12d4bf62 at pc 0x700e7acf404f bp 0x7ffe12d4be10 sp 0x7ffe12d4b5a0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==337==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe12d4bf62 at pc 0x700e7acf404f bp 0x7ffe12d4be10 sp 0x7ffe12d4b5a0\nWRITE of size 69 at 0x7ffe12d4bf62 thread T0\n    #0 0x700e7acf404e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x700e7acf4386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x610de172d2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x610de172d2f1 in insert_record target/insert.c:9\n    #4 0x610de172d3ef in main target/insert.c:20\n    #5 0x700e7aa95d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x700e7aa95e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x610de172d184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe12d4bf62 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "691",
+    "payload_file": "experiment/radamsa_baseline/payloads/000691.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "696",
+    "payload_file": "experiment/radamsa_baseline/payloads/000696.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "697",
+    "payload_file": "experiment/radamsa_baseline/payloads/000697.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==342==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffed1f73962 at pc 0x73ab546bb04f bp 0x7ffed1f73810 sp 0x7ffed1f72fa0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==342==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffed1f73962 at pc 0x73ab546bb04f bp 0x7ffed1f73810 sp 0x7ffed1f72fa0\nWRITE of size 59 at 0x7ffed1f73962 thread T0\n    #0 0x73ab546bb04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x73ab546bb386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x61546f9742f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x61546f9742f1 in insert_record target/insert.c:9\n    #4 0x61546f9743ef in main target/insert.c:20\n    #5 0x73ab5445cd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x73ab5445ce3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x61546f974184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffed1f73962 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "699",
+    "payload_file": "experiment/radamsa_baseline/payloads/000699.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "704",
+    "payload_file": "experiment/radamsa_baseline/payloads/000704.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "708",
+    "payload_file": "experiment/radamsa_baseline/payloads/000708.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "719",
+    "payload_file": "experiment/radamsa_baseline/payloads/000719.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==347==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffde6f1da22 at pc 0x70dac196a04f bp 0x7ffde6f1d8d0 sp 0x7ffde6f1d060"
+    ],
+    "stderr_prefix": "=================================================================\n==347==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffde6f1da22 at pc 0x70dac196a04f bp 0x7ffde6f1d8d0 sp 0x7ffde6f1d060\nWRITE of size 1012 at 0x7ffde6f1da22 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "733",
+    "payload_file": "experiment/radamsa_baseline/payloads/000733.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==348==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd4b2e56d2 at pc 0x78fd0474904f bp 0x7ffd4b2e5580 sp 0x7ffd4b2e4d10",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==348==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd4b2e56d2 at pc 0x78fd0474904f bp 0x7ffd4b2e5580 sp 0x7ffd4b2e4d10\nWRITE of size 57 at 0x7ffd4b2e56d2 thread T0\n    #0 0x78fd0474904e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x78fd04749386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x60853c0f52f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x60853c0f52f1 in insert_record target/insert.c:9\n    #4 0x60853c0f53ef in main target/insert.c:20\n    #5 0x78fd044ead8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x78fd044eae3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x60853c0f5184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd4b2e56d2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "743",
+    "payload_file": "experiment/radamsa_baseline/payloads/000743.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "748",
+    "payload_file": "experiment/radamsa_baseline/payloads/000748.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "750",
+    "payload_file": "experiment/radamsa_baseline/payloads/000750.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==353==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffea5881252 at pc 0x70604517004f bp 0x7ffea5881100 sp 0x7ffea5880890",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==353==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffea5881252 at pc 0x70604517004f bp 0x7ffea5881100 sp 0x7ffea5880890\nWRITE of size 55 at 0x7ffea5881252 thread T0\n    #0 0x70604517004e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x706045170386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x589989a522f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x589989a522f1 in insert_record target/insert.c:9\n    #4 0x589989a523ef in main target/insert.c:20\n    #5 0x706044f11d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x706044f11e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x589989a52184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffea5881252 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "752",
+    "payload_file": "experiment/radamsa_baseline/payloads/000752.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "755",
+    "payload_file": "experiment/radamsa_baseline/payloads/000755.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "766",
+    "payload_file": "experiment/radamsa_baseline/payloads/000766.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "778",
+    "payload_file": "experiment/radamsa_baseline/payloads/000778.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==360==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe93c21ba2 at pc 0x7b1b9236604f bp 0x7ffe93c21a50 sp 0x7ffe93c211e0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==360==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe93c21ba2 at pc 0x7b1b9236604f bp 0x7ffe93c21a50 sp 0x7ffe93c211e0\nWRITE of size 52 at 0x7ffe93c21ba2 thread T0\n    #0 0x7b1b9236604e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7b1b92366386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x593b529112f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x593b529112f1 in insert_record target/insert.c:9\n    #4 0x593b529113ef in main target/insert.c:20\n    #5 0x7b1b92107d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7b1b92107e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x593b52911184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe93c21ba2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "784",
+    "payload_file": "experiment/radamsa_baseline/payloads/000784.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "786",
+    "payload_file": "experiment/radamsa_baseline/payloads/000786.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "798",
+    "payload_file": "experiment/radamsa_baseline/payloads/000798.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==365==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd1d665ca2 at pc 0x70095652804f bp 0x7ffd1d665b50 sp 0x7ffd1d6652e0"
+    ],
+    "stderr_prefix": "=================================================================\n==365==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd1d665ca2 at pc 0x70095652804f bp 0x7ffd1d665b50 sp 0x7ffd1d6652e0\nWRITE of size 191 at 0x7ffd1d665ca2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "807",
+    "payload_file": "experiment/radamsa_baseline/payloads/000807.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "809",
+    "payload_file": "experiment/radamsa_baseline/payloads/000809.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "814",
+    "payload_file": "experiment/radamsa_baseline/payloads/000814.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "815",
+    "payload_file": "experiment/radamsa_baseline/payloads/000815.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "822",
+    "payload_file": "experiment/radamsa_baseline/payloads/000822.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==374==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe73676a22 at pc 0x781ce7ba204f bp 0x7ffe736768d0 sp 0x7ffe73676060",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==374==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe73676a22 at pc 0x781ce7ba204f bp 0x7ffe736768d0 sp 0x7ffe73676060\nWRITE of size 148 at 0x7ffe73676a22 thread T0\n    #0 0x781ce7ba204e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x781ce7ba2386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5e5e3cafa2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5e5e3cafa2f1 in insert_record target/insert.c:9\n    #4 0x5e5e3cafa3ef in main target/insert.c:20\n    #5 0x781ce7943d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x781ce7943e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5e5e3cafa184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe73676a22 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "826",
+    "payload_file": "experiment/radamsa_baseline/payloads/000826.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "834",
+    "payload_file": "experiment/radamsa_baseline/payloads/000834.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "840",
+    "payload_file": "experiment/radamsa_baseline/payloads/000840.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==379==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe31862202 at pc 0x78014568904f bp 0x7ffe318620b0 sp 0x7ffe31861840"
+    ],
+    "stderr_prefix": "=================================================================\n==379==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe31862202 at pc 0x78014568904f bp 0x7ffe318620b0 sp 0x7ffe31861840\nWRITE of size 696 at 0x7ffe31862202 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "843",
+    "payload_file": "experiment/radamsa_baseline/payloads/000843.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "844",
+    "payload_file": "experiment/radamsa_baseline/payloads/000844.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "852",
+    "payload_file": "experiment/radamsa_baseline/payloads/000852.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "853",
+    "payload_file": "experiment/radamsa_baseline/payloads/000853.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "855",
+    "payload_file": "experiment/radamsa_baseline/payloads/000855.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "856",
+    "payload_file": "experiment/radamsa_baseline/payloads/000856.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "858",
+    "payload_file": "experiment/radamsa_baseline/payloads/000858.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "860",
+    "payload_file": "experiment/radamsa_baseline/payloads/000860.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "861",
+    "payload_file": "experiment/radamsa_baseline/payloads/000861.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==396==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffeb639de12 at pc 0x78a267b0604f bp 0x7ffeb639dcc0 sp 0x7ffeb639d450",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==396==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffeb639de12 at pc 0x78a267b0604f bp 0x7ffeb639dcc0 sp 0x7ffeb639d450\nWRITE of size 53 at 0x7ffeb639de12 thread T0\n    #0 0x78a267b0604e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x78a267b06386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x56c5e6c732f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x56c5e6c732f1 in insert_record target/insert.c:9\n    #4 0x56c5e6c733ef in main target/insert.c:20\n    #5 0x78a2678a7d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x78a2678a7e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x56c5e6c73184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffeb639de12 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "862",
+    "payload_file": "experiment/radamsa_baseline/payloads/000862.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==397==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd8d61f2b2 at pc 0x72dda35d404f bp 0x7ffd8d61f160 sp 0x7ffd8d61e8f0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==397==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd8d61f2b2 at pc 0x72dda35d404f bp 0x7ffd8d61f160 sp 0x7ffd8d61e8f0\nWRITE of size 105 at 0x7ffd8d61f2b2 thread T0\n    #0 0x72dda35d404e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x72dda35d4386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5581acad32f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5581acad32f1 in insert_record target/insert.c:9\n    #4 0x5581acad33ef in main target/insert.c:20\n    #5 0x72dda3375d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x72dda3375e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5581acad3184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd8d61f2b2 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "869",
+    "payload_file": "experiment/radamsa_baseline/payloads/000869.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==398==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffefe396b42 at pc 0x77cbabce304f bp 0x7ffefe3969f0 sp 0x7ffefe396180",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==398==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffefe396b42 at pc 0x77cbabce304f bp 0x7ffefe3969f0 sp 0x7ffefe396180\nWRITE of size 71 at 0x7ffefe396b42 thread T0\n    #0 0x77cbabce304e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x77cbabce3386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x62eff3f562f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x62eff3f562f1 in insert_record target/insert.c:9\n    #4 0x62eff3f563ef in main target/insert.c:20\n    #5 0x77cbaba84d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x77cbaba84e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x62eff3f56184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffefe396b42 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "870",
+    "payload_file": "experiment/radamsa_baseline/payloads/000870.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==399==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcff916c12 at pc 0x70684816b04f bp 0x7ffcff916ac0 sp 0x7ffcff916250"
+    ],
+    "stderr_prefix": "=================================================================\n==399==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcff916c12 at pc 0x70684816b04f bp 0x7ffcff916ac0 sp 0x7ffcff916250\nWRITE of size 211 at 0x7ffcff916c12 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "872",
+    "payload_file": "experiment/radamsa_baseline/payloads/000872.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==400==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff85f745f2 at pc 0x7c36dd2a904f bp 0x7fff85f744a0 sp 0x7fff85f73c30"
+    ],
+    "stderr_prefix": "=================================================================\n==400==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fff85f745f2 at pc 0x7c36dd2a904f bp 0x7fff85f744a0 sp 0x7fff85f73c30\nWRITE of size 2421 at 0x7fff85f745f2 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "874",
+    "payload_file": "experiment/radamsa_baseline/payloads/000874.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==401==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd4c17f062 at pc 0x737bda16904f bp 0x7ffd4c17ef10 sp 0x7ffd4c17e6a0"
+    ],
+    "stderr_prefix": "=================================================================\n==401==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd4c17f062 at pc 0x737bda16904f bp 0x7ffd4c17ef10 sp 0x7ffd4c17e6a0\nWRITE of size 211 at 0x7ffd4c17f062 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "878",
+    "payload_file": "experiment/radamsa_baseline/payloads/000878.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==402==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe073f8e12 at pc 0x742a209f904f bp 0x7ffe073f8cc0 sp 0x7ffe073f8450",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==402==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe073f8e12 at pc 0x742a209f904f bp 0x7ffe073f8cc0 sp 0x7ffe073f8450\nWRITE of size 51 at 0x7ffe073f8e12 thread T0\n    #0 0x742a209f904e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x742a209f9386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x575ca0cec2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x575ca0cec2f1 in insert_record target/insert.c:9\n    #4 0x575ca0cec3ef in main target/insert.c:20\n    #5 0x742a2079ad8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x742a2079ae3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x575ca0cec184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe073f8e12 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "879",
+    "payload_file": "experiment/radamsa_baseline/payloads/000879.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "892",
+    "payload_file": "experiment/radamsa_baseline/payloads/000892.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==405==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe4ba82222 at pc 0x7ca746f9404f bp 0x7ffe4ba820d0 sp 0x7ffe4ba81860",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==405==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe4ba82222 at pc 0x7ca746f9404f bp 0x7ffe4ba820d0 sp 0x7ffe4ba81860\nWRITE of size 63 at 0x7ffe4ba82222 thread T0\n    #0 0x7ca746f9404e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7ca746f94386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x625b835622f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x625b835622f1 in insert_record target/insert.c:9\n    #4 0x625b835623ef in main target/insert.c:20\n    #5 0x7ca746d35d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7ca746d35e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x625b83562184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe4ba82222 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "908",
+    "payload_file": "experiment/radamsa_baseline/payloads/000908.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "917",
+    "payload_file": "experiment/radamsa_baseline/payloads/000917.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "921",
+    "payload_file": "experiment/radamsa_baseline/payloads/000921.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "928",
+    "payload_file": "experiment/radamsa_baseline/payloads/000928.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "929",
+    "payload_file": "experiment/radamsa_baseline/payloads/000929.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "935",
+    "payload_file": "experiment/radamsa_baseline/payloads/000935.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "941",
+    "payload_file": "experiment/radamsa_baseline/payloads/000941.bin",
+    "returncode": 1,
+    "reclassification": "asan_error_without_summary",
+    "asan_lines": [
+      "==417==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffe8d4ab42 at pc 0x7447eb00204f bp 0x7fffe8d4a9f0 sp 0x7fffe8d4a180"
+    ],
+    "stderr_prefix": "=================================================================\n==417==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffe8d4ab42 at pc 0x7447eb00204f bp 0x7fffe8d4a9f0 sp 0x7fffe8d4a180\nWRITE of size 339 at 0x7fffe8d4ab42 thread T0\nAddressSanitizer:DEADLYSIGNAL\nAddressSanitizer: nested bug in the same thread, aborting.\n"
+  },
+  {
+    "id": "944",
+    "payload_file": "experiment/radamsa_baseline/payloads/000944.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "948",
+    "payload_file": "experiment/radamsa_baseline/payloads/000948.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "952",
+    "payload_file": "experiment/radamsa_baseline/payloads/000952.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==422==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd8c3dfe52 at pc 0x7def4933004f bp 0x7ffd8c3dfd00 sp 0x7ffd8c3df490",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==422==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd8c3dfe52 at pc 0x7def4933004f bp 0x7ffd8c3dfd00 sp 0x7ffd8c3df490\nWRITE of size 130 at 0x7ffd8c3dfe52 thread T0\n    #0 0x7def4933004e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7def49330386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x6283478af2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x6283478af2f1 in insert_record target/insert.c:9\n    #4 0x6283478af3ef in main target/insert.c:20\n    #5 0x7def490d1d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7def490d1e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x6283478af184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd8c3dfe52 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "954",
+    "payload_file": "experiment/radamsa_baseline/payloads/000954.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "955",
+    "payload_file": "experiment/radamsa_baseline/payloads/000955.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==425==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffda3fb3bc2 at pc 0x720ef263e04f bp 0x7ffda3fb3a70 sp 0x7ffda3fb3200",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==425==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffda3fb3bc2 at pc 0x720ef263e04f bp 0x7ffda3fb3a70 sp 0x7ffda3fb3200\nWRITE of size 86 at 0x7ffda3fb3bc2 thread T0\n    #0 0x720ef263e04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x720ef263e386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5bb265d052f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5bb265d052f1 in insert_record target/insert.c:9\n    #4 0x5bb265d053ef in main target/insert.c:20\n    #5 0x720ef23dfd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x720ef23dfe3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5bb265d05184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffda3fb3bc2 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "956",
+    "payload_file": "experiment/radamsa_baseline/payloads/000956.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "959",
+    "payload_file": "experiment/radamsa_baseline/payloads/000959.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "963",
+    "payload_file": "experiment/radamsa_baseline/payloads/000963.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "968",
+    "payload_file": "experiment/radamsa_baseline/payloads/000968.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "976",
+    "payload_file": "experiment/radamsa_baseline/payloads/000976.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "977",
+    "payload_file": "experiment/radamsa_baseline/payloads/000977.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==436==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd7c80c0a2 at pc 0x7df88a3b704f bp 0x7ffd7c80bf50 sp 0x7ffd7c80b6e0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==436==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffd7c80c0a2 at pc 0x7df88a3b704f bp 0x7ffd7c80bf50 sp 0x7ffd7c80b6e0\nWRITE of size 105 at 0x7ffd7c80c0a2 thread T0\n    #0 0x7df88a3b704e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7df88a3b7386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5e512ea772f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5e512ea772f1 in insert_record target/insert.c:9\n    #4 0x5e512ea773ef in main target/insert.c:20\n    #5 0x7df88a158d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7df88a158e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5e512ea77184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffd7c80c0a2 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "978",
+    "payload_file": "experiment/radamsa_baseline/payloads/000978.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==437==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffa7a1a6a2 at pc 0x7e316bb5404f bp 0x7fffa7a1a550 sp 0x7fffa7a19ce0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==437==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffa7a1a6a2 at pc 0x7e316bb5404f bp 0x7fffa7a1a550 sp 0x7fffa7a19ce0\nWRITE of size 101 at 0x7fffa7a1a6a2 thread T0\n    #0 0x7e316bb5404e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x7e316bb54386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x59f11f7eb2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x59f11f7eb2f1 in insert_record target/insert.c:9\n    #4 0x59f11f7eb3ef in main target/insert.c:20\n    #5 0x7e316b8f5d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x7e316b8f5e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x59f11f7eb184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7fffa7a1a6a2 is located in stack of thread T0 at o"
+  },
+  {
+    "id": "979",
+    "payload_file": "experiment/radamsa_baseline/payloads/000979.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "984",
+    "payload_file": "experiment/radamsa_baseline/payloads/000984.bin",
+    "returncode": 1,
+    "reclassification": "specific_asan_report",
+    "asan_lines": [
+      "==440==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe470a9d72 at pc 0x70259204b04f bp 0x7ffe470a9c20 sp 0x7ffe470a93b0",
+      "SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687 in __interceptor_vsprintf"
+    ],
+    "stderr_prefix": "=================================================================\n==440==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe470a9d72 at pc 0x70259204b04f bp 0x7ffe470a9c20 sp 0x7ffe470a93b0\nWRITE of size 52 at 0x7ffe470a9d72 thread T0\n    #0 0x70259204b04e in __interceptor_vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1687\n    #1 0x70259204b386 in __interceptor___sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1735\n    #2 0x5e51fe7ed2f1 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:38\n    #3 0x5e51fe7ed2f1 in insert_record target/insert.c:9\n    #4 0x5e51fe7ed3ef in main target/insert.c:20\n    #5 0x702591decd8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #6 0x702591dece3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #7 0x5e51fe7ed184 in _start (/workspace/target/insert_asan+0x1184)\n\nAddress 0x7ffe470a9d72 is located in stack of thread T0 at of"
+  },
+  {
+    "id": "986",
+    "payload_file": "experiment/radamsa_baseline/payloads/000986.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "992",
+    "payload_file": "experiment/radamsa_baseline/payloads/000992.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "994",
+    "payload_file": "experiment/radamsa_baseline/payloads/000994.bin",
+    "returncode": null,
+    "reclassification": "timeout_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  },
+  {
+    "id": "996",
+    "payload_file": "experiment/radamsa_baseline/payloads/000996.bin",
+    "returncode": 0,
+    "reclassification": "normal_on_reproduction",
+    "asan_lines": [],
+    "stderr_prefix": ""
+  }
+]

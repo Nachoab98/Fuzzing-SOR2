@@ -1,0 +1,25 @@
+{
+  "strategy": "b0",
+  "campaign_seed": 800001,
+  "budget_seconds": 10.0,
+  "actual_elapsed_seconds": 9.144939985999372,
+  "budget_overrun_seconds": 0.0,
+  "target_timeout_seconds": 2.0,
+  "target_executions": 42,
+  "generated_candidates": 42,
+  "discarded_candidates": 0,
+  "model_load_seconds": 0.0,
+  "feature_extraction_seconds": 0.0,
+  "inference_seconds": 0.0,
+  "sorting_seconds": 0.0,
+  "target_execution_seconds": 7.260650275005901,
+  "logging_seconds": 0.01040008900599787,
+  "first_confirmed_asan_seconds": 0.6842255279989331,
+  "confirmed_asan_reports": 14,
+  "distinct_normalized_signatures": 2,
+  "counts": {
+    "memory_error_confirmed": 14,
+    "normal": 28
+  },
+  "events_csv": "experiment/time_budget/b0_800001/events.csv"
+}

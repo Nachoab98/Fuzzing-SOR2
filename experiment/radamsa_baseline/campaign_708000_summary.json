@@ -1,0 +1,16 @@
+{
+  "executions_requested": 1000,
+  "executions_registered": 1000,
+  "campaign_seed": 708000,
+  "timeout_seconds": 2.0,
+  "target": "target/insert_asan",
+  "total_elapsed_seconds": 248.2436522880016,
+  "executions_per_second": 4.028300384655326,
+  "first_confirmed_memory_error_elapsed_seconds": 0.8553410780004924,
+  "counts": {
+    "normal": 594,
+    "memory_error_confirmed": 403,
+    "environment_problem": 3
+  },
+  "distinct_confirmed_signatures": 2
+}

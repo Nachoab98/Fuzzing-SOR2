@@ -1,0 +1,11 @@
+.git/
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+.tmp/
+target/insert_fixed_asan
+experiment/ml_prioritization/candidates/campaign_*/
+experiment/radamsa_baseline/payloads/campaign_*/
+experiment/time_budget/*/payloads/
+experiment/coverage/*/html/

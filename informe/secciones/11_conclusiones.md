@@ -1,15 +1,6 @@
 # Conclusiones
 
-Las conclusiones definitivas quedan pendientes hasta completar las campañas y verificar los resultados. Una conclusión puede ser positiva, negativa o inconclusa siempre que esté respaldada por datos reproducibles.
-
-Antes de evaluar hipótesis se deben resolver las limitaciones actuales:
-
-1. Confirmar fallos con ASan.
-2. Evitar tratar códigos de salida, timeouts y fallos del entorno como memoria inválida.
-3. Separar entrenamiento y prueba por familias de semillas.
-4. Mantener presupuestos equivalentes.
-5. Medir cobertura con el mismo procedimiento.
-6. Repetir al menos cinco campañas por estrategia.
+Las conclusiones siguientes se limitan a `insert.c`, a las familias de semillas incluidas y al entorno Linux/ Docker documentado. No se generalizan automáticamente a programas con otros formatos o estructuras de control.
 
 ## Defecto observado
 
@@ -17,14 +8,18 @@ El proyecto confirmó un desbordamiento de pila real en `insert_record` por uso 
 
 ASLR, NX y canarios son mitigaciones o mecanismos de protección asociados al proceso. AddressSanitizer pertenece a la detección instrumentada. La validación y límites correctos corresponden a prevención en el código.
 
-## Resultado experimental final
+## Resultado experimental corregido
 
-En las cinco campañas finales, M1 encontró más entradas con ASan confirmado en promedio que B0: 717.4 frente a 348.4 por campaña. Sin embargo, M1 introdujo costo de generación e inferencia y su tiempo total varió ampliamente entre campañas.
+En cinco campañas independientes, M1 detectó en promedio 664.8 ejecuciones con ASan confirmado frente a 328.2 para B0, bajo 1.000 ejecuciones del objetivo por campaña. Las dos estrategias reportaron dos firmas normalizadas. Esta diferencia indica que el ordenamiento del modelo concentró más entradas que dieron un reporte ASan en este objetivo.
 
-M1 produjo el primer fallo muy rápidamente en todas las campañas piloto, pero esta métrica debe relacionarse con su selección posterior y el costo total de 2.000 candidatos.
+El primer ASan se detectó en promedio a 1.20 segundos en B0 y 137.60 segundos en M1 contando generación e inferencia. M1 tuvo menor throughput total promedio (2.50 frente a 2.65 ejecuciones del objetivo por segundo), aunque el throughput durante su fase de ejecución fue mayor. La mediana de tiempo total fue 363.70 s para M1 y 274.78 s para B0. En consecuencia, una mayor cantidad de fallos no equivale a una detección más rápida ni a una estrategia de menor costo.
 
-No se modificaron las condiciones de las campañas para favorecer una estrategia. La conclusión se limita al programa `insert.c`, las semillas utilizadas y el entorno registrado.
+Los tiempos mostraron alta dispersión entre campañas, asociada en parte a payloads que activaron los timeouts. Por eso se informan medias, medianas, desviación estándar y categorías de entorno por separado; no se interpreta el promedio aislado como una ventaja estable.
 
-## Cobertura y costo
+## Cobertura
 
-Todas las campañas alcanzaron 80.0% de líneas y 100.0% de funciones, por lo que no hubo diferencia observable de cobertura. M1 encontró aproximadamente el doble de fallos ASan confirmados por campaña, pero su costo total promedio fue mayor y varió según el tamaño de generación e inferencia. Por lo tanto, el beneficio en fallos no implica automáticamente mejor eficiencia global ni mejora de cobertura.
+Las diez campañas de presupuesto equivalente de ejecuciones alcanzaron 8/10 líneas (80 %) y 2/2 funciones (100 %). La cobertura fue idéntica para B0 y M1. En este objetivo pequeño, los reportes adicionales de M1 no ampliaron las líneas cubiertas. Los porcentajes de corridas anteriores quedan supersedidos por esta medición uniforme.
+
+## Revisión de validez
+
+Las cifras de la corrida `500000` quedan supersedidas por la auditoría que detectó sobrescritura de payloads, positivos ASan no reproducibles y rangos de semillas solapados. El experimento corregido `700000` reemplaza esos datos: conserva payloads por campaña, excluye etiquetas no concluyentes y utiliza rangos separados.

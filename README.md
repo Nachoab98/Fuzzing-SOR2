@@ -17,13 +17,13 @@ Dentro del contenedor:
 
 ```bash
 bash scripts/build.sh
+python3 scripts/probe_fixed.py
 python3 scripts/probe_activity1.py
-python3 scripts/classify_existing_payloads.py
 python3 scripts/baseline_radamsa.py --executions 1000 --seed 410100 --seeds-dir seeds/training
+python3 scripts/revalidate_ambiguous.py
 python3 scripts/train_classifier.py --campaign-csv experiment/radamsa_baseline/campaign_410100.csv --output-dir models/training_campaign
-python3 scripts/ml_selector.py --candidates 2000 --execute 1000
-python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2000 --base-seed 500000 --seed-dir seeds/testing --model models/training_campaign/random_forest.joblib
-python3 scripts/summarize_comparison.py
+python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2000 --base-seed 700000 --seed-dir seeds/testing --model models/training_campaign/random_forest.joblib
+bash scripts/finalize_experiment.sh
 ```
 
 ## Archivos principales
@@ -46,4 +46,8 @@ Solamente `memory_error_confirmed` se considera positivo y requiere un reporte A
 
 ## Estado de resultados
 
-Las campañas finales 500100–500500 contienen 1.000 ejecuciones registradas para B0 y M1. `experiment/comparison/campaign_table.csv` contiene la tabla por campaña, `aggregate.json` contiene los promedios y `comparison_plot.png` contiene el gráfico. `experiment/coverage/coverage_summary.csv` contiene las diez mediciones lcov finales.
+Se completaron las cinco parejas B0/M1 de 1.000 ejecuciones (semillas 702000–710000) y su cobertura lcov. Los resúmenes están en `experiment/comparison/campaign_table.csv`, `aggregate.json` y `experiment/coverage/coverage_summary.csv`.
+
+También se completaron cinco parejas temporales corregidas de 30 segundos (semillas 1050000–1170000). La curva y sus datos están en `experiment/time_budget/time_budget_curve.png`, `time_curves.csv`, `campaign_summary.csv` y `time_budget_summary.json`; cada campaña conserva `events.csv` y `summary.json`. Los pilotos temporales anteriores se mantienen como historial, pero no se usan como resultados finales.
+
+La versión editable y PDF corregidos se generan con `python scripts/fill_report_template.py` y se guardan en `informe/TPFinal_SOR2_2026_2s_Ignacio_Aranda_Bao.docx` y `.pdf`. El paquete `python-docx` está incluido en `requirements.txt`. Las campañas 500100–500500 fueron supersedidas y no se citan como resultados válidos.

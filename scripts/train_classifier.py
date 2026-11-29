@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import joblib
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -70,24 +71,35 @@ def load_existing_reclassification():
 
 def load_campaign_csv(csv_path):
     df = pd.read_csv(csv_path)
+    seed_sizes = {
+        seed_path.name: len(seed_path.read_bytes())
+        for seed_path in ROOT.glob("seeds/**/*.txt")
+    }
+    validation_path = ROOT / "experiment" / "training_positive_revalidation.json"
+    validation_records = json.loads(validation_path.read_text(encoding="utf-8"))
+    validation = {str(record["id"]): record["reclassification"] for record in validation_records}
     rows = []
     for _, record in df.iterrows():
+        category = record["category"]
+        if category == "memory_error_confirmed":
+            if validation.get(str(record["id"])) not in {"specific_asan_report", "asan_error_without_summary"}:
+                continue
+        elif category != "normal":
+            continue
         payload_path = ROOT / str(record["payload_file"])
         payload = payload_path.read_bytes() if payload_path.exists() else b""
         source_seed = str(record["source_seed"])
-        seed_size = 0
-        for seed_candidate in ROOT.glob("seeds/**/" + source_seed):
-            seed_size = len(seed_candidate.read_bytes())
-            break
-        if seed_size == 0:
-            seed_size = len(source_seed.encode("utf-8"))
+        seed_size = seed_sizes.get(source_seed, len(source_seed.encode("utf-8")))
         row = extract_features(payload, seed_size=seed_size)
-        row["label"] = 1 if record["category"] == "memory_error_confirmed" else 0
+        row["label"] = 1 if category == "memory_error_confirmed" else 0
         row["family"] = f"{record['campaign_seed']}:{record['source_seed']}"
         row["payload"] = str(record["payload_file"])
         row["campaign"] = str(record["campaign_seed"])
         rows.append(row)
-    return pd.DataFrame(rows)
+    frame = pd.DataFrame(rows)
+    frame.attrs["source_rows"] = len(df)
+    frame.attrs["excluded_rows"] = len(df) - len(frame)
+    return frame
 
 
 def main():
@@ -142,9 +154,12 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for name, model in models.items():
+        training_started = time.perf_counter()
         model.fit(X_train, y_train)
+        training_seconds = time.perf_counter() - training_started
         prediction = model.predict(X_test)
         results[name] = {
+            "training_seconds": training_seconds,
             "accuracy": float(accuracy_score(y_test, prediction)),
             "balanced_accuracy": float(balanced_accuracy_score(y_test, prediction)),
             "classification_report": classification_report(y_test, prediction, output_dict=True, zero_division=0),
@@ -154,6 +169,8 @@ def main():
 
     report = {
         "rows": len(frame),
+        "source_rows": frame.attrs.get("source_rows", len(frame)),
+        "excluded_nonconclusive_rows": frame.attrs.get("excluded_rows", 0),
         "positive_rows": int(y.sum()),
         "negative_rows": int(len(y) - y.sum()),
         "feature_columns": feature_columns,

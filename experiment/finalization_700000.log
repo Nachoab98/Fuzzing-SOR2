@@ -1,0 +1,332 @@
+ campaign   seed  B0_executions  M1_executions  B0_confirmed_ASan  M1_confirmed_ASan  B0_distinct_signatures  M1_distinct_signatures  B0_total_seconds  M1_total_seconds  B0_first_confirmed_seconds  B0_executions_per_second  M1_executions_per_second_total  M1_executions_per_second_execution_phase  M1_first_confirmed_seconds
+        1 702000           1000           1000                208                501                       2                       2       1344.417427       1403.485120                    2.240463                  0.743817                        0.712512                                  0.946116                  346.639853
+        2 704000           1000           1000                250                677                       2                       2       1160.771228        425.677861                    1.267570                  0.861496                        2.349194                                  3.398966                  131.932074
+        3 706000           1000           1000                396                748                       2                       2        274.778861        363.702603                    0.971269                  3.639290                        2.749499                                  3.380572                   67.927055
+        4 708000           1000           1000                403                700                       2                       2        248.243652        319.250151                    0.855341                  4.028300                        3.132340                                  4.131485                   77.304822
+        5 710000           1000           1000                384                698                       2                       2        250.788017        282.512121                    0.688215                  3.987431                        3.539671                                  4.579490                   64.196311
+{
+  "mean": {
+    "campaign": 3.0,
+    "seed": 706000.0,
+    "B0_executions": 1000.0,
+    "M1_executions": 1000.0,
+    "B0_confirmed_ASan": 328.2,
+    "M1_confirmed_ASan": 664.8,
+    "B0_distinct_signatures": 2.0,
+    "M1_distinct_signatures": 2.0,
+    "B0_total_seconds": 655.7998371552036,
+    "M1_total_seconds": 558.9255711461999,
+    "B0_first_confirmed_seconds": 1.2045715706030022,
+    "B0_executions_per_second": 2.6520669324815804,
+    "M1_executions_per_second_total": 2.49664330703243,
+    "M1_executions_per_second_execution_phase": 3.2873259341168213,
+    "M1_first_confirmed_seconds": 137.60002294000006
+  },
+  "median": {
+    "campaign": 3.0,
+    "seed": 706000.0,
+    "B0_executions": 1000.0,
+    "M1_executions": 1000.0,
+    "B0_confirmed_ASan": 384.0,
+    "M1_confirmed_ASan": 698.0,
+    "B0_distinct_signatures": 2.0,
+    "M1_distinct_signatures": 2.0,
+    "B0_total_seconds": 274.77886124900397,
+    "M1_total_seconds": 363.70260271499865,
+    "B0_first_confirmed_seconds": 0.9712690960004693,
+    "B0_executions_per_second": 3.639290138457202,
+    "M1_executions_per_second_total": 2.749499158199896,
+    "M1_executions_per_second_execution_phase": 3.3989662540971817,
+    "M1_first_confirmed_seconds": 77.30482214900258
+  },
+  "std": {
+    "campaign": 1.5811388300841898,
+    "seed": 3162.2776601683795,
+    "B0_executions": 0.0,
+    "M1_executions": 0.0,
+    "B0_confirmed_ASan": 92.0173896608679,
+    "M1_confirmed_ASan": 95.18770929064318,
+    "B0_distinct_signatures": 0.0,
+    "M1_distinct_signatures": 0.0,
+    "B0_total_seconds": 548.7494630396302,
+    "M1_total_seconds": 475.13063830099566,
+    "B0_first_confirmed_seconds": 0.6164525212488688,
+    "B0_executions_per_second": 1.695537463445324,
+    "M1_executions_per_second_total": 1.0909650614189028,
+    "M1_executions_per_second_execution_phase": 1.4039867417657228,
+    "M1_first_confirmed_seconds": 120.00803590228364
+  }
+}
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/b0_702000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/b0_702000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/m1_702000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/m1_702000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/b0_704000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/b0_704000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/m1_704000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/m1_704000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/b0_706000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/b0_706000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/m1_706000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/m1_706000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/b0_708000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/b0_708000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/m1_708000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/m1_708000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/b0_710000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/b0_710000/coverage.info
+Capturing coverage data from /workspace/target
+Subroutine read_intermediate_text redefined at /usr/bin/geninfo line 2623.
+Subroutine read_intermediate_json redefined at /usr/bin/geninfo line 2655.
+Subroutine intermediate_text_to_info redefined at /usr/bin/geninfo line 2703.
+Subroutine intermediate_json_to_info redefined at /usr/bin/geninfo line 2792.
+Subroutine get_output_fd redefined at /usr/bin/geninfo line 2872.
+Subroutine print_gcov_warnings redefined at /usr/bin/geninfo line 2900.
+Subroutine process_intermediate redefined at /usr/bin/geninfo line 2930.
+Found gcov version: 11.4.0
+Using intermediate gcov format
+Scanning /workspace/target for .gcda files ...
+Found 1 data files in /workspace/target
+Processing insert_cov-insert.gcda
+Finished .info-file creation
+Reading data file /workspace/experiment/coverage/m1_710000/coverage.info
+Found 1 entries.
+Found common filename prefix "/workspace"
+Writing .css and .png files.
+Generating output.
+Processing file target/insert.c
+Writing directory view page.
+Overall coverage rate:
+  lines......: 80.0% (8 of 10 lines)
+  functions..: 100.0% (2 of 2 functions)
+/workspace/experiment/coverage/m1_710000/coverage.info
+campaign_name strategy   seed  lines_found  lines_hit  line_coverage_percent  functions_found  functions_hit  function_coverage_percent
+    b0_500100       b0 500100           10          8                   80.0                2              2                      100.0
+    b0_500200       b0 500200           10          8                   80.0                2              2                      100.0
+    b0_500300       b0 500300           10          8                   80.0                2              2                      100.0
+    b0_500400       b0 500400           10          8                   80.0                2              2                      100.0
+    b0_500500       b0 500500           10          8                   80.0                2              2                      100.0
+    b0_702000       b0 702000           10          8                   80.0                2              2                      100.0
+    b0_704000       b0 704000           10          8                   80.0                2              2                      100.0
+    b0_706000       b0 706000           10          8                   80.0                2              2                      100.0
+    b0_708000       b0 708000           10          8                   80.0                2              2                      100.0
+    b0_710000       b0 710000           10          8                   80.0                2              2                      100.0
+     b0_pilot       b0  pilot           10          8                   80.0                2              2                      100.0
+    m1_500100       m1 500100           10          8                   80.0                2              2                      100.0
+    m1_500200       m1 500200           10          8                   80.0                2              2                      100.0
+    m1_500300       m1 500300           10          8                   80.0                2              2                      100.0
+    m1_500400       m1 500400           10          8                   80.0                2              2                      100.0
+    m1_500500       m1 500500           10          8                   80.0                2              2                      100.0
+    m1_702000       m1 702000           10          8                   80.0                2              2                      100.0
+    m1_704000       m1 704000           10          8                   80.0                2              2                      100.0
+    m1_706000       m1 706000           10          8                   80.0                2              2                      100.0
+    m1_708000       m1 708000           10          8                   80.0                2              2                      100.0
+    m1_710000       m1 710000           10          8                   80.0                2              2                      100.0
+     m1_pilot       m1  pilot           10          8                   80.0                2              2                      100.0

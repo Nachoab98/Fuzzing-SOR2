@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -58,12 +59,22 @@ def execute(payload, timeout):
     elif timed_out:
         category = "timeout"
         signature = ""
-    elif "AddressSanitizer" in stderr:
+    elif "ERROR: AddressSanitizer:" in stderr or "SUMMARY: AddressSanitizer:" in stderr:
         category = "memory_error_confirmed"
-        signature = next(
-            (line.strip() for line in stderr.splitlines() if "SUMMARY: AddressSanitizer:" in line),
-            "AddressSanitizer error confirmed",
+        error_type = "unknown_asan_error"
+        for line in stderr.splitlines():
+            if "ERROR: AddressSanitizer:" in line:
+                error_type = line.split("ERROR: AddressSanitizer:", 1)[1].split(" on address", 1)[0].strip()
+                break
+            if "SUMMARY: AddressSanitizer:" in line:
+                error_type = line.split("SUMMARY: AddressSanitizer:", 1)[1].split(" ../../", 1)[0].strip()
+        frame = next(
+            (re.search(r"in insert_record (target/insert\.c:\d+)", line) for line in stderr.splitlines()
+             if "in insert_record target/insert.c:" in line),
+            None,
         )
+        location = frame.group(1) if frame else "insert_record"
+        signature = f"{error_type}|{location}"
     elif returncode not in (0, 1):
         category = "abnormal_termination_unconfirmed"
         signature = ""
@@ -90,7 +101,7 @@ def main():
     model_path = ROOT / args.model
     model = joblib.load(model_path)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    candidate_dir = OUTPUT_DIR / "candidates"
+    candidate_dir = OUTPUT_DIR / "candidates" / f"campaign_{args.campaign_seed}"
     candidate_dir.mkdir(parents=True, exist_ok=True)
 
     seed_directory = ROOT / args.seed_dir
@@ -102,6 +113,7 @@ def main():
             path.write_bytes(data)
             seed_files.append(path)
 
+    started_campaign = time.perf_counter()
     started_generation = time.perf_counter()
     candidates = []
     for index in range(1, args.candidates + 1):
@@ -159,7 +171,7 @@ def main():
             if category == "memory_error_confirmed":
                 signatures.add(signature)
                 if first_confirmed_elapsed is None:
-                    first_confirmed_elapsed = time.perf_counter() - started_execution
+                    first_confirmed_elapsed = time.perf_counter() - started_campaign
             writer.writerow({
                 "execution_id": execution_id,
                 "candidate_id": candidate["candidate_id"],
@@ -177,6 +189,7 @@ def main():
             })
 
     execution_elapsed = time.perf_counter() - started_execution
+    total_elapsed = time.perf_counter() - started_campaign
     summary = {
         "campaign_seed": args.campaign_seed,
         "candidate_count": args.candidates,
@@ -185,7 +198,8 @@ def main():
         "generation_elapsed_seconds": generation_elapsed,
         "inference_elapsed_seconds": inference_elapsed,
         "execution_elapsed_seconds": execution_elapsed,
-        "total_prioritization_elapsed_seconds": generation_elapsed + inference_elapsed + execution_elapsed,
+        "total_prioritization_elapsed_seconds": total_elapsed,
+        "executions_per_second_total_elapsed": sum(counts.values()) / total_elapsed if total_elapsed else 0,
         "executions_per_second_executed": sum(counts.values()) / execution_elapsed if execution_elapsed else 0,
         "candidate_discarded_count": args.candidates - args.execute,
         "first_confirmed_memory_error_elapsed_seconds": first_confirmed_elapsed,

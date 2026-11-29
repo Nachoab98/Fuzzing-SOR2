@@ -19,21 +19,24 @@ def main():
     parser.add_argument("--base-seed", type=int, default=300000)
     parser.add_argument("--seed-dir", type=str, default="seeds/testing")
     parser.add_argument("--model", type=str, default="models/training_campaign/random_forest.joblib")
+    parser.add_argument("--only-m1", action="store_true")
     args = parser.parse_args()
 
     output = ROOT / "experiment" / "comparison"
     output.mkdir(parents=True, exist_ok=True)
 
     campaigns = []
+    seed_spacing = max(args.executions, args.candidates)
     for campaign_number in range(1, args.campaigns + 1):
-        campaign_seed = args.base_seed + campaign_number * 100
+        campaign_seed = args.base_seed + campaign_number * seed_spacing
 
-        b0 = run([
-            "python3", "scripts/baseline_radamsa.py",
-            "--executions", str(args.executions),
-            "--seed", str(campaign_seed),
-            "--seed-dir", args.seed_dir,
-        ])
+        if not args.only_m1:
+            run([
+                "python3", "scripts/baseline_radamsa.py",
+                "--executions", str(args.executions),
+                "--seed", str(campaign_seed),
+                "--seed-dir", args.seed_dir,
+            ])
         b0_summary = json.loads(
             (ROOT / "experiment" / "radamsa_baseline" / f"campaign_{campaign_seed}_summary.json").read_text(encoding="utf-8")
         )
@@ -57,6 +60,7 @@ def main():
         "executions_per_campaign": args.executions,
         "m1_candidates_per_campaign": args.candidates,
         "base_seed": args.base_seed,
+        "seed_spacing": seed_spacing,
         "seed_dir": args.seed_dir,
         "model": args.model,
         "campaign_results": campaigns,

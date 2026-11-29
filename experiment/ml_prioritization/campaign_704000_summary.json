@@ -1,0 +1,21 @@
+{
+  "campaign_seed": 704000,
+  "candidate_count": 2000,
+  "executions_requested": 1000,
+  "executions_registered": 1000,
+  "generation_elapsed_seconds": 120.81249827400461,
+  "inference_elapsed_seconds": 10.656333512000856,
+  "execution_elapsed_seconds": 294.20709864200035,
+  "total_prioritization_elapsed_seconds": 425.6778612470007,
+  "executions_per_second_total_elapsed": 2.3491942876017866,
+  "executions_per_second_executed": 3.3989662540971817,
+  "candidate_discarded_count": 1000,
+  "first_confirmed_memory_error_elapsed_seconds": 131.93207376600185,
+  "distinct_confirmed_signatures": 2,
+  "counts": {
+    "memory_error_confirmed": 677,
+    "environment_problem": 6,
+    "timeout": 3,
+    "normal": 314
+  }
+}

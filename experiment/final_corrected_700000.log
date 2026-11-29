@@ -1,0 +1,213 @@
+{
+  "campaigns": 5,
+  "executions_per_campaign": 1000,
+  "m1_candidates_per_campaign": 2000,
+  "base_seed": 700000,
+  "seed_spacing": 2000,
+  "seed_dir": "seeds/testing",
+  "model": "models/training_campaign/random_forest.joblib",
+  "campaign_results": [
+    {
+      "campaign": 1,
+      "B0": {
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "campaign_seed": 702000,
+        "timeout_seconds": 2.0,
+        "target": "target/insert_asan",
+        "total_elapsed_seconds": 1344.4174271420052,
+        "executions_per_second": 0.7438166002696232,
+        "first_confirmed_memory_error_elapsed_seconds": 2.2404625250055688,
+        "counts": {
+          "memory_error_confirmed": 208,
+          "timeout": 168,
+          "normal": 621,
+          "environment_problem": 3
+        },
+        "distinct_confirmed_signatures": 2
+      },
+      "M1": {
+        "campaign_seed": 702000,
+        "candidate_count": 2000,
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "generation_elapsed_seconds": 303.49110849799763,
+        "inference_elapsed_seconds": 43.03330276699853,
+        "execution_elapsed_seconds": 1056.9527685549983,
+        "total_prioritization_elapsed_seconds": 1403.485120034995,
+        "executions_per_second_total_elapsed": 0.7125120072345802,
+        "executions_per_second_executed": 0.9461160704154636,
+        "candidate_discarded_count": 1000,
+        "first_confirmed_memory_error_elapsed_seconds": 346.639852769993,
+        "distinct_confirmed_signatures": 2,
+        "counts": {
+          "memory_error_confirmed": 501,
+          "timeout": 206,
+          "environment_problem": 5,
+          "normal": 288
+        }
+      }
+    },
+    {
+      "campaign": 2,
+      "B0": {
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "campaign_seed": 704000,
+        "timeout_seconds": 2.0,
+        "target": "target/insert_asan",
+        "total_elapsed_seconds": 1160.7712278040053,
+        "executions_per_second": 0.8614961984299362,
+        "first_confirmed_memory_error_elapsed_seconds": 1.2675700360050541,
+        "counts": {
+          "memory_error_confirmed": 250,
+          "timeout": 106,
+          "normal": 641,
+          "environment_problem": 3
+        },
+        "distinct_confirmed_signatures": 2
+      },
+      "M1": {
+        "campaign_seed": 704000,
+        "candidate_count": 2000,
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "generation_elapsed_seconds": 120.81249827400461,
+        "inference_elapsed_seconds": 10.656333512000856,
+        "execution_elapsed_seconds": 294.20709864200035,
+        "total_prioritization_elapsed_seconds": 425.6778612470007,
+        "executions_per_second_total_elapsed": 2.3491942876017866,
+        "executions_per_second_executed": 3.3989662540971817,
+        "candidate_discarded_count": 1000,
+        "first_confirmed_memory_error_elapsed_seconds": 131.93207376600185,
+        "distinct_confirmed_signatures": 2,
+        "counts": {
+          "memory_error_confirmed": 677,
+          "environment_problem": 6,
+          "timeout": 3,
+          "normal": 314
+        }
+      }
+    },
+    {
+      "campaign": 3,
+      "B0": {
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "campaign_seed": 706000,
+        "timeout_seconds": 2.0,
+        "target": "target/insert_asan",
+        "total_elapsed_seconds": 274.77886124900397,
+        "executions_per_second": 3.639290138457202,
+        "first_confirmed_memory_error_elapsed_seconds": 0.9712690960004693,
+        "counts": {
+          "normal": 601,
+          "memory_error_confirmed": 396,
+          "timeout": 2,
+          "environment_problem": 1
+        },
+        "distinct_confirmed_signatures": 2
+      },
+      "M1": {
+        "campaign_seed": 706000,
+        "candidate_count": 2000,
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "generation_elapsed_seconds": 59.70057869999437,
+        "inference_elapsed_seconds": 8.192745391999779,
+        "execution_elapsed_seconds": 295.80790710199653,
+        "total_prioritization_elapsed_seconds": 363.70260271499865,
+        "executions_per_second_total_elapsed": 2.749499158199896,
+        "executions_per_second_executed": 3.3805722429698046,
+        "candidate_discarded_count": 1000,
+        "first_confirmed_memory_error_elapsed_seconds": 67.9270545899999,
+        "distinct_confirmed_signatures": 2,
+        "counts": {
+          "memory_error_confirmed": 748,
+          "environment_problem": 6,
+          "timeout": 1,
+          "normal": 245
+        }
+      }
+    },
+    {
+      "campaign": 4,
+      "B0": {
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "campaign_seed": 708000,
+        "timeout_seconds": 2.0,
+        "target": "target/insert_asan",
+        "total_elapsed_seconds": 248.2436522880016,
+        "executions_per_second": 4.028300384655326,
+        "first_confirmed_memory_error_elapsed_seconds": 0.8553410780004924,
+        "counts": {
+          "normal": 594,
+          "memory_error_confirmed": 403,
+          "environment_problem": 3
+        },
+        "distinct_confirmed_signatures": 2
+      },
+      "M1": {
+        "campaign_seed": 708000,
+        "candidate_count": 2000,
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "generation_elapsed_seconds": 68.68659753199609,
+        "inference_elapsed_seconds": 8.508785004996753,
+        "execution_elapsed_seconds": 242.04373703299643,
+        "total_prioritization_elapsed_seconds": 319.25015103400074,
+        "executions_per_second_total_elapsed": 3.132339943336466,
+        "executions_per_second_executed": 4.131484715358182,
+        "candidate_discarded_count": 1000,
+        "first_confirmed_memory_error_elapsed_seconds": 77.30482214900258,
+        "distinct_confirmed_signatures": 2,
+        "counts": {
+          "memory_error_confirmed": 700,
+          "environment_problem": 4,
+          "normal": 296
+        }
+      }
+    },
+    {
+      "campaign": 5,
+      "B0": {
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "campaign_seed": 710000,
+        "timeout_seconds": 2.0,
+        "target": "target/insert_asan",
+        "total_elapsed_seconds": 250.78801729300176,
+        "executions_per_second": 3.9874313405958133,
+        "first_confirmed_memory_error_elapsed_seconds": 0.688215118003427,
+        "counts": {
+          "normal": 610,
+          "memory_error_confirmed": 384,
+          "environment_problem": 5,
+          "timeout": 1
+        },
+        "distinct_confirmed_signatures": 2
+      },
+      "M1": {
+        "campaign_seed": 710000,
+        "candidate_count": 2000,
+        "executions_requested": 1000,
+        "executions_registered": 1000,
+        "generation_elapsed_seconds": 57.90177551499801,
+        "inference_elapsed_seconds": 6.24351222399855,
+        "execution_elapsed_seconds": 218.36490861000493,
+        "total_prioritization_elapsed_seconds": 282.51212070000474,
+        "executions_per_second_total_elapsed": 3.5396711387894206,
+        "executions_per_second_executed": 4.579490387743475,
+        "candidate_discarded_count": 1000,
+        "first_confirmed_memory_error_elapsed_seconds": 64.19631142500293,
+        "distinct_confirmed_signatures": 2,
+        "counts": {
+          "memory_error_confirmed": 698,
+          "environment_problem": 7,
+          "normal": 295
+        }
+      }
+    }
+  ]
+}

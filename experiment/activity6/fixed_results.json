@@ -1,0 +1,57 @@
+{
+  "compiled_at_utc": "2026-11-28T05:34:21.348339+00:00",
+  "source": "target/insert_fixed.c",
+  "source_sha256": "9ef52efa68e66463d0497ac4ad9c822ca7936d81e095d0f2d7eca990f36bc6a0",
+  "binary": "target/insert_fixed_asan",
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "compile_command": "gcc -O1 -g -fsanitize=address -fno-omit-frame-pointer target/insert_fixed.c -o target/insert_fixed_asan",
+  "buffer_bytes": 50,
+  "formula_ascii": "27 prefix + input bytes + 3 suffix + 1 NUL",
+  "cases": [
+    {
+      "id": "short_input",
+      "input_bytes": 4,
+      "required_bytes": 35,
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "Ejecutando: INSERT INTO tabla VALUES ('user');\n",
+      "stderr": "",
+      "asan_report": false,
+      "passed": true
+    },
+    {
+      "id": "maximum_accepted_19_bytes",
+      "input_bytes": 19,
+      "required_bytes": 50,
+      "expected_returncode": 0,
+      "returncode": 0,
+      "stdout": "Ejecutando: INSERT INTO tabla VALUES ('AAAAAAAAAAAAAAAAAAA');\n",
+      "stderr": "",
+      "asan_report": false,
+      "passed": true
+    },
+    {
+      "id": "first_rejected_20_bytes",
+      "input_bytes": 20,
+      "required_bytes": 51,
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Entrada demasiado larga: se requieren 51 bytes, disponibles 50\n",
+      "asan_report": false,
+      "passed": true
+    },
+    {
+      "id": "rejected_58_bytes",
+      "input_bytes": 58,
+      "required_bytes": 89,
+      "expected_returncode": 1,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Entrada demasiado larga: se requieren 89 bytes, disponibles 50\n",
+      "asan_report": false,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

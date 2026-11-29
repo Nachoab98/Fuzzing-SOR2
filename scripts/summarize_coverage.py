@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "experiment" / "coverage"
+FINAL_SEEDS = {"702000", "704000", "706000", "708000", "710000"}
 
 
 def parse_info(path):
@@ -36,7 +37,7 @@ def main():
     rows = []
     for info in sorted(BASE.glob("*/coverage.info")):
         name = info.parent.name
-        if name.startswith(("b0_", "m1_")):
+        if name.startswith(("b0_", "m1_")) and name[3:] in FINAL_SEEDS:
             row = {"campaign_name": name, "strategy": name[:2], "seed": name[3:]}
             row.update(parse_info(info))
             rows.append(row)

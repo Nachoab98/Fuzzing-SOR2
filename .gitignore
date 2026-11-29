@@ -4,3 +4,15 @@ __pycache__/
 *.gcov
 models/trained/*.joblib
 experiment/coverage/*/html/
+
+# Entornos locales de Python
+.venv/
+venv/
+
+# Binario compilado por scripts/probe_fixed.py
+target/insert_fixed_asan
+
+# Payloads de fuzzing regenerables por campana
+experiment/ml_prioritization/candidates/campaign_*/
+experiment/radamsa_baseline/payloads/campaign_*/
+experiment/time_budget/*/payloads/

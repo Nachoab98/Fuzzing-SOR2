@@ -27,11 +27,19 @@ La corrección:
 
 ## Verificación realizada
 
-Dentro del contenedor Linux:
+La prueba reproducible es `scripts/probe_fixed.py`. Dentro del contenedor Linux se ejecuta con:
+
+```bash
+python3 scripts/probe_fixed.py
+```
+
+El script recompila el objetivo corregido con ASan y guarda las salidas y códigos de retorno en `experiment/activity6/fixed_results.json`.
 
 - `user` produjo una consulta válida y terminó normalmente.
-- Una entrada de 58 caracteres fue rechazada porque requería 93 bytes y el buffer dispone de 50.
-- La ejecución rechazada terminó con código 1 y no produjo ASan.
+- Una entrada ASCII de 19 bytes, que requiere exactamente 50 bytes, fue aceptada.
+- Una entrada de 20 bytes fue rechazada porque requiere 51 bytes.
+- Una entrada de 58 bytes fue rechazada porque requiere 89 bytes: 27 de prefijo + 58 de entrada + 3 de sufijo + 1 NUL.
+- Las entradas rechazadas terminaron con código 1 y no produjeron reportes ASan.
 
 ## Evidencia GDB
 

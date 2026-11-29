@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defensa A5 — Fuzzing con priorización supervisada</title>
+<style>
+:root{--navy:#10263b;--ink:#172d40;--muted:#607386;--blue:#247da0;--blue-soft:#e4f1f6;--orange:#dc851b;--orange-soft:#fff1dc;--teal:#2e8c87;--teal-soft:#e5f3ef;--paper:#f7f8fa;--white:#fff;--line:#d9e0e6;--red:#b84b42}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Aptos","Segoe UI",Arial,sans-serif;color:var(--ink);background:#dce2e8}
+body{padding:0;min-height:100vh;display:grid;place-items:center;overflow:hidden}
+.deck{width:1280px;height:720px;margin:0 auto;transform:scale(var(--fit-scale,1));transform-origin:center center}
+.slide{position:relative;display:none;width:1280px;height:720px;padding:54px 66px 58px;background:var(--paper);overflow:hidden}
+.slide.active{display:flex;flex-direction:column}
+.slide.dark{background:linear-gradient(130deg,#0c1b2a 0%,#102a40 65%,#123c50 100%);color:#f5f8fb}
+.slide.dark:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(105,203,207,.22);border-radius:50%;right:-105px;top:100px;box-shadow:0 0 0 50px rgba(105,203,207,.035),0 0 0 105px rgba(105,203,207,.025)}
+.eyebrow{font-size:15px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 13px}
+.dark .eyebrow{color:#75d2d0}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:54px;line-height:1.07;letter-spacing:-.025em;margin-bottom:22px;max-width:1000px}
+h2{font-size:37px;line-height:1.1;letter-spacing:-.02em;margin:0 0 24px;color:var(--navy)}
+.dark h2{color:#fff}
+h3{font-size:23px;margin-bottom:9px;color:var(--navy)}
+p{font-size:22px;line-height:1.38;margin-bottom:12px}
+ul{margin:0;padding-left:24px}
+li{font-size:22px;line-height:1.38;margin:0 0 13px}
+.lead{font-size:27px;color:#4f6578;line-height:1.32}
+.dark .lead{color:#b9cbd7}
+.small{font-size:16px;line-height:1.35;color:var(--muted)}
+.dark .small{color:#b4c5d2}
+.footer{position:absolute;left:66px;right:66px;bottom:23px;display:flex;justify-content:space-between;align-items:center;color:#738397;font-size:13px;letter-spacing:.025em}
+.dark .footer{color:#9aafbd}
+.footer b{color:var(--blue)}
+.dark .footer b{color:#75d2d0}
+.cover{justify-content:center}
+.cover .title-rule{width:72px;height:6px;background:var(--orange);margin:4px 0 25px;border-radius:4px}
+.cover h1{font-size:59px;max-width:800px;margin-bottom:20px}
+.cover .subtitle{font-size:26px;line-height:1.3;color:#b9cbd7;max-width:760px;margin-bottom:40px}
+.cover-meta{display:flex;gap:14px 30px;flex-wrap:wrap;font-size:17px;color:#d6e2e9;max-width:830px}
+.cover-meta span{white-space:nowrap}
+.cover .tag{font-weight:750;letter-spacing:.14em;color:#75d2d0;font-size:14px;margin-bottom:24px}
+.cover-mark{position:absolute;right:155px;top:230px;width:250px;height:250px;border:2px solid rgba(117,210,208,.45);border-radius:50%;display:grid;place-items:center;z-index:1}
+.cover-mark:before,.cover-mark:after{content:"";position:absolute;border:1px solid rgba(117,210,208,.35);border-radius:50%}
+.cover-mark:before{inset:30px}.cover-mark:after{inset:62px}
+.cover-mark strong{font-size:38px;letter-spacing:.06em;color:#75d2d0}
+.cover-mark i{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--orange);top:22px;right:48px;box-shadow:0 0 24px rgba(220,133,27,.7)}
+.cover .footer{z-index:2}
+.fuzz-flow{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr 54px 1fr;align-items:center;margin:26px 0 20px}
+.flow-card{height:165px;border:1px solid var(--line);border-radius:18px;background:var(--white);padding:22px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 8px 22px rgba(16,38,59,.055)}
+.flow-card strong{font-size:21px;color:var(--navy);margin-bottom:8px}
+.flow-card span{font-size:16px;line-height:1.3;color:var(--muted)}
+.flow-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-size:23px;font-weight:800;margin-bottom:12px}
+.flow-arrow{height:3px;background:#9db4c3;position:relative;margin:0 7px}
+.flow-arrow:after{content:"";position:absolute;right:-1px;top:-6px;border-left:11px solid #9db4c3;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.callout{border-left:5px solid var(--orange);background:var(--orange-soft);padding:15px 20px;border-radius:0 12px 12px 0;font-size:19px;line-height:1.4;margin-top:auto}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 8px 22px rgba(16,38,59,.045)}
+.card.blue{background:var(--blue-soft);border-color:#cae0e9}
+.card.orange{background:var(--orange-soft);border-color:#f0d9b5}
+.card.teal{background:var(--teal-soft);border-color:#c6e0d9}
+.code-card{background:#10263b;color:#e8f1f5;border-radius:17px;padding:22px 26px;font:18px/1.55 Consolas,"Cascadia Code",monospace;white-space:pre-wrap}
+.code-card .bad{color:#ffb4a9}.code-card .good{color:#8ae0cb}
+.question-card{display:flex;flex-direction:column;justify-content:center}
+.question-card p{font-size:25px;line-height:1.38}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#e7edf2;color:#40576a;font-size:14px;font-weight:700}
+.arch{width:100%;height:440px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.arch-title{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:750;color:var(--navy);margin-bottom:13px}
+.arch-seed{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid #cbd8e1;background:#eef3f6;border-radius:11px;font-size:16px;font-weight:750;color:#41596d}
+.arch-seed:before{content:"S";width:26px;height:26px;display:grid;place-items:center;background:#d8e8ef;color:var(--blue);border-radius:8px}
+.arch-rows{display:flex;flex-direction:column;gap:14px;margin-top:15px}
+.arch-row{padding:15px 17px 17px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 7px 18px rgba(16,38,59,.04)}
+.arch-label{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#315d75;margin-bottom:12px}
+.arch-label.m1{color:#9a5d11}
+.arch-label b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;font-size:15px}
+.arch-label.m1 b{background:var(--orange)}
+.arch-flow{display:grid;align-items:stretch;gap:8px}
+.arch-flow.b0{grid-template-columns:1fr 25px 1fr 25px 1fr}
+.arch-flow.m1{grid-template-columns:1fr 21px 1fr 21px 1fr 21px 1fr 21px 1fr 21px 1fr}
+.arch-step{display:grid;place-items:center;min-height:61px;padding:9px 10px;text-align:center;background:#eaf3f7;border:1px solid #d5e5ec;border-radius:11px;color:#294b61;font-size:16px;font-weight:650;line-height:1.22}
+.arch-flow.m1 .arch-step{background:#fff4e5;border-color:#f0dfc4;color:#77521d;font-size:15px}
+.arch-step.target{background:#e8f4ef;border-color:#d0e5db;color:#316450}
+.arch-arrow{align-self:center;text-align:center;color:#8da6b5;font-size:22px;font-weight:800}
+.arch-notes{display:flex;justify-content:space-between;gap:20px;margin-top:12px;color:#667b8d;font-size:14px;line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.strategy{min-height:294px;padding:25px 28px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.strategy h3{display:flex;align-items:center;gap:12px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;background:var(--blue)}
+.strategy.m1 .badge{background:var(--orange)}
+.strategy p{font-size:19px;color:#52677a}
+.process{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:17px}
+.process span{padding:9px 11px;background:#f1f4f6;border-radius:10px;font-size:15px;font-weight:650}
+.process b{color:#92a7b4}
+.budget-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px}
+.budget{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;min-height:205px}
+.budget .big{font-size:37px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.budget.time .big{color:var(--orange)}
+.budget p{font-size:18px;color:#53697c;line-height:1.35;margin-bottom:0}
+.seed-strip{display:flex;align-items:center;gap:12px;margin-top:auto;padding:15px 18px;border-radius:13px;background:#eaf0f4;font-size:17px;color:#41586b}
+.seed-strip b{color:var(--navy)}
+.model-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.feature-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.feature-cloud span{background:#e9f0f4;color:#40596c;border-radius:99px;padding:7px 11px;font-size:14px;font-weight:650}
+.metric{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #dce4e9;font-size:19px}
+.metric:last-child{border-bottom:0}
+.metric strong{font-size:25px;color:var(--blue)}
+.bar-chart{padding:17px 24px 8px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+.bar-row{display:grid;grid-template-columns:172px 1fr 96px;gap:17px;align-items:center;margin:15px 0}
+.bar-row label{font-size:18px;font-weight:700;color:#40576a}
+.bar-track{height:31px;background:#edf1f4;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;background:var(--blue)}
+.bar-fill.orange{background:var(--orange)}
+.bar-row strong{font-size:22px;color:var(--navy);text-align:right}
+.stats-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:19px}
+.stat{border-radius:14px;padding:15px 17px;background:#fff;border:1px solid var(--line)}
+.stat .label{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#6a7e8e;font-weight:750;margin-bottom:7px}
+.stat .value{font-size:23px;font-weight:800;color:var(--navy)}
+.stat .sub{font-size:14px;color:#627789;margin-top:4px}
+.result-layout{display:grid;grid-template-columns:1.38fr .82fr;gap:21px;align-items:center}
+.curve{width:100%;height:355px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:13px}
+.curve-stats{display:flex;flex-direction:column;gap:12px}
+.curve-stats .stat{padding:15px 17px}
+.curve-stats .value{font-size:20px}
+.warning-note{font-size:15px;color:#667b8e;line-height:1.35;margin-top:12px}
+.family-strip{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:16px}
+.family-strip span{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:11px;background:#e7f0f4;color:#436075;font-size:15px;font-weight:700;text-align:center}
+.family-strip span:last-child{background:#fff0dc;color:#966014}
+.cost-lines{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.cost-box{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px 24px}
+.cost-box h3{margin-bottom:16px}
+.pair{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:12px;margin:13px 0;font-size:16px}
+.pair .track{height:14px;border-radius:9px;background:#edf1f4;overflow:hidden}
+.pair .fill{height:100%;background:var(--blue);border-radius:9px}
+.pair .fill.orange{background:var(--orange)}
+.pair strong{text-align:right;font-size:16px}
+.formula{display:flex;align-items:center;justify-content:center;gap:9px;margin:19px 0;padding:23px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.formula span{padding:12px 14px;border-radius:11px;background:#eaf0f4;font-size:19px;font-weight:750;color:#40576a}
+.formula .input{background:var(--orange-soft);color:#995b09}.formula .total{background:var(--navy);color:#fff;font-size:27px}
+.test-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.test-card{padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center}
+.test-card b{display:block;font-size:21px;margin-bottom:5px}.test-card span{font-size:15px;color:#65798a}.test-card.ok b{color:var(--teal)}.test-card.reject b{color:var(--red)}
+.conclusion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:25px 0 18px}
+.conclusion{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);border-radius:17px;padding:22px}
+.conclusion .n{font-size:14px;letter-spacing:.1em;color:#75d2d0;font-weight:800;margin-bottom:16px}
+.conclusion strong{display:block;font-size:20px;line-height:1.28;margin-bottom:9px;color:#fff}
+.conclusion span{font-size:16px;line-height:1.35;color:#b9cbd7}
+.takeaway{font-size:25px;line-height:1.32;color:#fff;max-width:1050px}
+.controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 13px;border-radius:99px;background:rgba(16,38,59,.92);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.2);z-index:10;font-size:14px}
+.controls button{border:0;background:#274960;color:white;border-radius:50%;width:30px;height:30px;font-size:18px;cursor:pointer}
+.controls button:hover{background:#34718e}.controls .count{min-width:54px;text-align:center}
+@media print{
+ @page{size:13.333333in 7.5in;margin:0}
+ html,body{display:block;width:1280px;height:auto;min-height:0;margin:0;padding:0;overflow:visible;background:#fff}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .deck{width:1280px;height:auto;margin:0;transform:none}
+ .slide,.slide.active{display:flex!important;position:relative;width:1280px;height:720px;margin:0;padding:54px 66px 58px;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+ .slide:last-child{break-after:auto;page-break-after:auto}
+ .controls{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="slide dark cover active" id="s1">
+ <div class="tag">DEFENSA · SISTEMAS OPERATIVOS II · TRABAJO A5</div>
+ <div class="title-rule"></div>
+ <h1>¿Puede el aprendizaje automático cambiar lo que encuentra un fuzzer?</h1>
+ <p class="subtitle">Comparación entre Radamsa directo (B0) y priorización supervisada (M1)</p>
+ <div class="cover-meta"><span><b>Ignacio Aranda Bao</b></span><span>Legajo 41666999</span><span>Docente: Benjamin Chuquimango</span></div>
+ <div class="cover-mark"><strong>B0<br><span style="color:#f2ab4c">M1</span></strong><i></i></div>
+ <div class="footer"><span>Defensa · Fase 1</span><b>01 / 11</b></div>
+</section>
+
+<section class="slide" id="s2">
+ <div class="eyebrow">01 · Concepto</div>
+ <h2>¿Qué es fuzzing?</h2>
+ <p class="lead">Una técnica automatizada de pruebas: genera entradas, ejecuta el programa y busca señales de fallo.</p>
+ <div class="fuzz-flow">
+  <div class="flow-card"><div class="flow-icon">✳</div><strong>Generar</strong><span>Mutar semillas y producir variantes</span></div><div class="flow-arrow"></div>
+  <div class="flow-card"><div class="flow-icon">▶</div><strong>Ejecutar</strong><span>Entregar cada entrada al objetivo</span></div><div class="flow-arrow"></div>
+  <div class="flow-card"><div class="flow-icon">!</div><strong>Observar</strong><span>ASan, fallos y cobertura</span></div><div class="flow-arrow"></div>
+  <div class="flow-card"><div class="flow-icon">↻</div><strong>Repetir</strong><span>Continuar o guiar nuevas pruebas</span></div>
+ </div>
+ <div class="callout"><b>En este proyecto:</b> el fuzzer muta entradas de texto y ASan detecta escrituras fuera de los límites de memoria.</div>
+ <div class="footer"><span>Concepto: Zhu et al., “Fuzzing: A Survey for Roadmap” (2022)</span><b>02 / 11</b></div>
+</section>
+
+<section class="slide" id="s3">
+ <div class="eyebrow">02 · Problema</div>
+ <h2>Un formato de entrada desborda el buffer</h2>
+ <div class="two-col" style="flex:1;align-items:center">
+  <div>
+   <div class="code-card"><span class="bad">char query_buffer[50];</span>
+sprintf(query_buffer,
+  "INSERT INTO tabla VALUES ('%s');",
+  input); <span class="bad">// sin límite</span></div>
+   <p class="small" style="margin:14px 3px 0">`insert.c` copia entrada controlable con `sprintf` dentro de 50 bytes.</p>
+  </div>
+  <div class="card orange question-card">
+   <span class="pill">SEÑAL OBSERVADA</span>
+   <h3 style="margin-top:18px">AddressSanitizer</h3>
+   <p>Confirmó un <b>stack-buffer-overflow</b> durante la ejecución del objetivo.</p>
+   <hr style="border:0;border-top:1px solid #ead6b8;width:100%;margin:6px 0 18px">
+   <h3>Pregunta</h3>
+   <p style="font-size:21px;margin-bottom:0">¿Priorizar entradas con un clasificador cambia los reportes ASan y la cobertura frente a Radamsa directo?</p>
+  </div>
+ </div>
+ <div class="footer"><span>Programa objetivo: insert.c · buffer local de 50 bytes</span><b>03 / 11</b></div>
+</section>
+
+<section class="slide" id="s4">
+ <div class="eyebrow">03 · Arquitectura experimental</div>
+ <h2>Dos estrategias, el mismo objetivo</h2>
+ <div class="arch-seed">Corpus de semillas de prueba</div>
+ <div class="arch-rows">
+  <div class="arch-row">
+   <div class="arch-label"><b>B0</b> Ejecución directa</div>
+   <div class="arch-flow b0"><div class="arch-step">Radamsa muta una entrada</div><div class="arch-arrow">→</div><div class="arch-step target">Objetivo insert_asan + ASan</div><div class="arch-arrow">→</div><div class="arch-step">Clasificar y registrar resultado</div></div>
+  </div>
+  <div class="arch-row">
+   <div class="arch-label m1"><b>M1</b> Priorización supervisada</div>
+   <div class="arch-flow m1"><div class="arch-step">Radamsa<br>lotes ≤200</div><div class="arch-arrow">→</div><div class="arch-step">Extraer 13 características</div><div class="arch-arrow">→</div><div class="arch-step">Random Forest<br>score ASan</div><div class="arch-arrow">→</div><div class="arch-step">Ordenar<br>top 50 %</div><div class="arch-arrow">→</div><div class="arch-step target">Objetivo<br>insert_asan</div><div class="arch-arrow">→</div><div class="arch-step">ASan + registro</div></div>
+  </div>
+ </div>
+ <div class="arch-notes"><span>Por ejecuciones: 2.000 candidatos y 1.000 seleccionados.</span><span>Con 30 s, generación, selección, ejecución y registro consumen el presupuesto.</span></div>
+ <div class="footer"><span>Semillas independientes · ejecución instrumentada</span><b>04 / 11</b></div>
+</section>
+
+<section class="slide" id="s5">
+ <div class="eyebrow">04 · Protocolo</div>
+ <h2>Dos presupuestos comparables</h2>
+ <div class="budget-row">
+  <div class="budget">
+   <div class="big">1.000 <span style="font-size:20px">ejecuciones</span></div>
+   <p>Por estrategia y campaña<br>5 campañas independientes para B0 y 5 para M1<br>Se compara el resultado con el mismo número de ejecuciones del objetivo</p>
+  </div>
+  <div class="budget time">
+   <div class="big">30 <span style="font-size:20px">segundos</span></div>
+   <p>Presupuesto nominal por campaña<br>La generación, selección, ejecución y registro consumen el mismo reloj<br>5 parejas de campañas</p>
+  </div>
+ </div>
+ <div class="seed-strip"><span>Medidas:</span><b>reportes ASan</b><span>·</span><b>primer hallazgo</b><span>·</span><b>cobertura</b><span>·</span><b>costo</b></div>
+ <div class="footer"><span>Comparaciones por ejecución y por tiempo</span><b>05 / 11</b></div>
+</section>
+
+<section class="slide" id="s6">
+ <div class="eyebrow">05 · Clasificador</div>
+ <h2>El selector aprende señales de los bytes</h2>
+ <div class="model-grid" style="flex:1">
+  <div class="card">
+   <h3>Datos de entrenamiento</h3>
+   <div class="metric"><span>Casos concluyentes</span><strong>823</strong></div>
+   <div class="metric"><span>ASan reproducibles</span><strong style="color:var(--orange)">116</strong></div>
+   <div class="metric"><span>Entradas normales</span><strong>707</strong></div>
+   <div class="metric"><span>Casos excluidos</span><strong style="color:#718496">177</strong></div>
+   <div class="feature-cloud"><span>longitud</span><span>entropía</span><span>bytes distintos</span><span>bytes de control</span><span>letras</span><span>dígitos</span><span>puntuación</span><span>+ 6 señales</span></div>
+  </div>
+  <div class="card blue">
+   <h3>Validación por familias de semillas</h3>
+   <div style="margin:20px 0 10px;padding:18px;background:#fff;border-radius:13px">
+    <div style="font-size:15px;color:#667b8d;font-weight:700">EXACTITUD BALANCEADA</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:18px">Random Forest</span><strong style="font-size:30px;color:var(--blue)">1,00</strong></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:18px">Regresión logística</span><strong style="font-size:25px;color:#718496">0,859</strong></div>
+   </div>
+   <div class="family-strip"><span>Entrenamiento · 3 familias</span><span>Prueba · 2 familias</span></div>
+   <p class="small" style="margin:15px 0 0">Resultado de una evaluación acotada a este corpus; no demuestra generalización universal.</p>
+  </div>
+ </div>
+ <div class="footer"><span>13 características · 177 etiquetas no concluyentes excluidas</span><b>06 / 11</b></div>
+</section>
+
+<section class="slide" id="s7">
+ <div class="eyebrow">06 · Resultados · 1.000 ejecuciones por campaña</div>
+ <h2>Con el mismo número de ejecuciones, M1 reportó más</h2>
+ <div class="bar-chart">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:0 5px 6px"><span class="small">Media de reportes ASan confirmados · cinco campañas</span><span class="pill">1.000 ejecuciones por brazo</span></div>
+  <div class="bar-row"><label>B0 · Radamsa</label><div class="bar-track"><div class="bar-fill" style="width:43.8%"></div></div><strong>328,2</strong></div>
+  <div class="bar-row"><label>M1 · Random Forest</label><div class="bar-track"><div class="bar-fill orange" style="width:88.6%"></div></div><strong>664,8</strong></div>
+ </div>
+ <div class="stats-3">
+  <div class="stat"><div class="label">Mediana de reportes</div><div class="value">B0 384 · M1 698</div></div>
+  <div class="stat"><div class="label">Cobertura</div><div class="value">80 % líneas</div><div class="sub">100 % funciones en ambos</div></div>
+  <div class="stat"><div class="label">Firmas normalizadas</div><div class="value">2 y 2</div><div class="sub">No aumentaron las causas raíz</div></div>
+ </div>
+ <div class="callout" style="margin-top:17px"><b>Interpretación:</b> M1 aumentó reportes de la misma falla; no amplió la cobertura observada.</div>
+ <div class="footer"><span>Fuente: aggregate.json · campañas 702000–710000</span><b>07 / 11</b></div>
+</section>
+
+<section class="slide" id="s8">
+ <div class="eyebrow">07 · Resultados · presupuesto temporal</div>
+ <h2>En 30 segundos, priorizar cuesta tiempo de búsqueda</h2>
+ <div class="result-layout" style="flex:1">
+  <img class="curve" src="../experiment/time_budget/time_budget_curve.png" alt="Reportes ASan acumulados durante 30 segundos">
+  <div class="curve-stats">
+   <div class="stat"><div class="label">Reportes confirmados</div><div class="value">B0 60,8 <span style="color:#aab5be">·</span> M1 66,2</div><div class="sub">Media de 5 campañas</div></div>
+   <div class="stat"><div class="label">Ejecuciones del objetivo</div><div class="value">B0 151,6 <span style="color:#aab5be">·</span> M1 74,2</div></div>
+   <div class="stat"><div class="label">Tiempo al primer reporte</div><div class="value">B0 0,42 s <span style="color:#aab5be">·</span> M1 12,01 s</div></div>
+  </div>
+ </div>
+ <p class="warning-note"><b>Candidatos M1, promedio:</b> 208,6 generados → 100 descartados → 108,6 seleccionados → 74,2 ejecutados; 34,4 seleccionados quedaron pendientes. El límite fue 30 s nominales; el sobrepaso máximo de cierre observado fue 0,027576 s.</p>
+ <div class="footer"><span>El reloj incluye generación, selección, ejecución y registro</span><b>08 / 11</b></div>
+</section>
+
+<section class="slide" id="s9">
+ <div class="eyebrow">08 · Costo y velocidad</div>
+ <h2>Más reportes acumulados no significan detectar antes</h2>
+ <div class="cost-lines">
+  <div class="cost-box">
+   <h3>Tiempo al primer ASan<br><span class="small">Presupuesto de 1.000 ejecuciones</span></h3>
+   <div class="pair"><span>B0</span><div class="track"><div class="fill" style="width:1%"></div></div><strong>1,20 s</strong></div>
+   <div class="pair"><span>M1</span><div class="track"><div class="fill orange" style="width:92%"></div></div><strong>137,60 s</strong></div>
+  </div>
+  <div class="cost-box">
+   <h3>Duración total de campaña<br><span class="small">Media y mediana observadas</span></h3>
+   <div class="pair"><span>B0 media</span><div class="track"><div class="fill" style="width:94%"></div></div><strong>655,80 s</strong></div>
+   <div class="pair"><span>M1 media</span><div class="track"><div class="fill orange" style="width:80%"></div></div><strong>558,93 s</strong></div>
+   <div class="pair"><span>B0 mediana</span><div class="track"><div class="fill" style="width:40%"></div></div><strong>274,78 s</strong></div>
+   <div class="pair"><span>M1 mediana</span><div class="track"><div class="fill orange" style="width:52%"></div></div><strong>363,70 s</strong></div>
+  </div>
+ </div>
+ <div class="callout" style="margin-top:22px"><b>Lectura:</b> el costo de generación e inferencia de M1 promedió 137,45 s. La alta variabilidad y la diferencia media/mediana impiden declarar una estrategia más rápida en general.</div>
+ <div class="footer"><span>Promedios de campaña · M1 generación 122,12 s + inferencia 15,33 s</span><b>09 / 11</b></div>
+</section>
+
+<section class="slide" id="s10">
+ <div class="eyebrow">09 · Corrección verificada</div>
+ <h2>Validar longitud evita construir una consulta insegura</h2>
+ <div class="formula"><span>27 bytes<br><small>prefijo fijo</small></span><b>+</b><span class="input">entrada</span><b>+</b><span>3 bytes<br><small>sufijo</small></span><b>+</b><span>1 byte<br><small>NUL</small></span><b>=</b><span class="total">buffer: 50</span></div>
+ <div class="test-row">
+  <div class="test-card ok"><b>19 bytes → 50</b><span>Se acepta; límite exacto</span></div>
+  <div class="test-card reject"><b>20 bytes → 51</b><span>Se rechaza antes de copiar</span></div>
+  <div class="test-card reject"><b>58 bytes → 89</b><span>Se rechaza; sin desbordamiento ASan</span></div>
+ </div>
+ <div class="callout" style="margin-top:22px">La versión corregida valida la longitud y usa <b>snprintf</b>. Las pruebas reproducibles están guardadas en <code>experiment/activity6/fixed_results.json</code>.</div>
+ <div class="footer"><span>Prueba con AddressSanitizer · código y evidencia en el proyecto</span><b>10 / 11</b></div>
+</section>
+
+<section class="slide dark" id="s11">
+ <div class="eyebrow">10 · Cierre</div>
+ <h2>El efecto de priorizar depende del presupuesto</h2>
+ <div class="conclusion-grid">
+  <div class="conclusion"><div class="n">01 · VOLUMEN</div><strong>M1 elevó los reportes acumulados</strong><span>Con 1.000 ejecuciones por estrategia, en este objetivo y estas semillas.</span></div>
+  <div class="conclusion"><div class="n">02 · RAPIDEZ</div><strong>B0 encontró antes el primer ASan</strong><span>La generación y la selección de M1 consumen parte del presupuesto.</span></div>
+  <div class="conclusion"><div class="n">03 · COBERTURA</div><strong>No hubo diferencia observada</strong><span>80 % de líneas, 100 % de funciones y dos firmas para ambos.</span></div>
+ </div>
+ <p class="takeaway">Conclusión: hay una mejora en reportes totales, pero no una ventaja generalizable. La evaluación debe ampliarse a más programas, formatos y campañas.</p>
+ <div class="footer"><span>Ignacio Aranda Bao · Sistemas Operativos II · A5</span><b>11 / 11</b></div>
+</section>
+
+</main>
+<div class="controls" aria-label="Controles de presentación"><button id="prev" aria-label="Anterior">‹</button><span class="count" id="count">1 / 11</span><button id="next" aria-label="Siguiente">›</button><span style="padding-left:5px;color:#b8c7d1">← →</span></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function fit(){document.documentElement.style.setProperty('--fit-scale',String(Math.min(window.innerWidth/1280,window.innerHeight/720,1)))}
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('count').textContent=`${current+1} / ${slides.length}`;history.replaceState(null,'',`#s${current+1}`)}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));document.getElementById('next').addEventListener('click',()=>show(current+1));
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}});
+const match=location.hash.match(/^#s(\d+)$/);if(match)show(Number(match[1])-1);
+fit();window.addEventListener('resize',fit);
+window.addEventListener('beforeprint',()=>slides.forEach(s=>s.classList.add('print-slide')));
+</script>
+</body>
+</html>
