@@ -1,58 +1,70 @@
-# Comandos y registro del experimento
+# Comandos para reproducir la versión final
 
-Los tiempos y resultados deben copiarse desde los logs JSON/CSV reales. No completar manualmente con resultados estimados.
+La guía canónica y el inventario de artefactos están en `README.md`. Este archivo conserva los comandos experimentales precisos. La comprobación actual no vuelve a ejecutar campañas.
 
-## Protocolo corregido
+## Entrada al contenedor
 
-El entrenamiento usa `seeds/training/`. Cada positivo se reproduce y debe volver a generar `ERROR: AddressSanitizer` o `SUMMARY: AddressSanitizer`. Timeouts, problemas del entorno, abortos sin diagnóstico y positivos no reproducidos se excluyen.
-
-Las campañas 500000 quedan supersedidas por problemas de reproducibilidad. La repetición corregida usa `seeds/testing/`, payloads persistidos por campaña y rangos de semillas no solapados. Para 1.000 ejecuciones y 2.000 candidatos, los IDs esperados son 702000, 704000, 706000, 708000 y 710000.
-
-## Construcción
-
-```bash
+```powershell
 docker compose build
-docker compose run --rm fuzzing bash scripts/build.sh
+docker compose run --rm fuzzing bash
 ```
 
-Dentro del contenedor:
+Los comandos siguientes se ejecutan dentro de `/workspace`.
+
+## Preparación y entrenamiento
 
 ```bash
+bash scripts/build.sh
+python3 scripts/probe_fixed.py
+python3 scripts/probe_activity1.py
 python3 scripts/baseline_radamsa.py --executions 1000 --seed 410100 --seeds-dir seeds/training
 python3 scripts/revalidate_ambiguous.py
-python3 scripts/train_classifier.py --campaign-csv experiment/radamsa_baseline/campaign_410100.csv --output-dir models/training_campaign
-python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2000 --base-seed 700000 --seed-dir seeds/testing --model models/training_campaign/random_forest.joblib
-python3 scripts/summarize_comparison.py
+python3 scripts/train_classifier.py \
+  --campaign-csv experiment/radamsa_baseline/campaign_410100.csv \
+  --output-dir models/training_campaign
 ```
 
-## Registro de salida
+`revalidate_ambiguous.py` reproduce los positivos ASan del CSV de entrenamiento y guarda `experiment/training_positive_revalidation.json`. El entrenamiento consume esa evidencia; acepta `specific_asan_report` y `asan_error_without_summary`, conserva `normal` como negativo y excluye los demás casos.
 
-El orquestador escribe un resumen JSON por campaña en CSV y JSON; la salida global se conserva en `experiment/final_corrected_700000.log`.
+## Comparación por ejecuciones y cobertura
 
 ```bash
-docker run --rm -v "$PWD:/workspace" fuzzing_a5-fuzzing:latest bash -lc 'cd /workspace && python3 scripts/run_comparison.py --campaigns 5 --executions 1000 --candidates 2000 --base-seed 300000' 2>&1 | tee experiment/final_experiment_output.log
+python3 scripts/run_comparison.py \
+  --campaigns 5 \
+  --executions 1000 \
+  --candidates 2000 \
+  --base-seed 700000 \
+  --seed-dir seeds/testing \
+  --model models/training_campaign/random_forest.joblib \
+  2>&1 | tee experiment/final_corrected_700000.log
+
+bash scripts/finalize_experiment.sh \
+  2>&1 | tee experiment/finalization_700000.log
 ```
 
-## Cobertura uniforme
+El paso de semilla es 2.000; el comando genera 702000, 704000, 706000, 708000 y 710000. `finalize_experiment.sh` consolida la tabla y calcula cobertura para los diez brazos. Los CSV, resúmenes JSON, payloads y `coverage.info` quedan junto a cada campaña.
 
-Para cada campaña B0 y M1, se ejecuta:
+## Presupuesto temporal
 
 ```bash
-python3 scripts/coverage.py --payload-csv experiment/radamsa_baseline/campaign_SEED.csv --name b0_SEED
-python3 scripts/coverage.py --payload-csv experiment/ml_prioritization/campaign_SEED.csv --name m1_SEED
+set -o pipefail
+bash scripts/run_time_budget_suite.sh 2>&1 | tee experiment/time_budget/final_run.log
 ```
 
-Al terminar las diez campañas:
+El script ejecuta cinco parejas B0/M1 de 30 segundos nominales con semillas 1050000, 1080000, 1110000, 1140000 y 1170000. Guarda `events.csv`, `summary.json` y payloads por corrida; al terminar genera `campaign_summary.csv`, `time_curves.csv`, `time_budget_summary.json` y `time_budget_curve.png`.
+
+En los artefactos M1, candidatos generados, descartados, seleccionados y ejecutados son conteos distintos. El lote que se generó pero no llegó a puntuarse queda sin selección/clasificación; los seleccionados que no alcanzan turno al cerrarse el presupuesto quedan pendientes y no pasan a otra campaña. En las cinco corridas guardadas hay 1.043 generados (1.000 puntuados y 43 sin puntuar), 500 seleccionados, 500 descartados, 371 invocaciones al objetivo, 3 errores de entorno al intentar lanzar candidatos y 126 seleccionados pendientes.
+
+Los 30 s son el presupuesto nominal contado desde el inicio de la estrategia. El cierre efectivo incluye completar la operación en curso y registrar su evento; el máximo observado entre las diez corridas fue 30,0276 s (sobrepaso de 0,0276 s, aproximadamente 0,028 s).
+
+## Verificación de artefactos guardados
 
 ```bash
-bash scripts/finalize_experiment.sh
+python3 scripts/verify_final_artifacts.py
 ```
 
-## Archivos de evidencia
+Este comando es de solo lectura: no compila programas ni ejecuta campañas. Comprueba seeds, tablas, payloads, modelos, métricas, logs, gráficos y la evidencia de la corrección de `insert.c`.
 
-- `campaign_<seed>.csv`: entrada, semilla, hash, tiempo, código de salida, categoría y firma por ejecución.
-- `campaign_<seed>_summary.json`: cantidades por categoría, throughput, tiempo total y fallos normalizados.
-- `comparison_summary.json`: resultados B0/M1 por campaña.
-- `final_corrected_700000.log`: comando del orquestador y respuesta final.
-- `coverage/<strategy>_<seed>/coverage.info`: reporte lcov de cada campaña.
-- `coverage/coverage_summary.csv`: consolidado de cobertura.
+## Historial
+
+Las campañas 500100–500500, los pilotos temporales antiguos y el log de la corrida 500000 se conservan como historial. No son la evidencia final citada en el informe.

@@ -16,3 +16,26 @@ target/insert_fixed_asan
 experiment/ml_prioritization/candidates/campaign_*/
 experiment/radamsa_baseline/payloads/campaign_*/
 experiment/time_budget/*/payloads/
+
+# Conservar los payloads de entrenamiento y de las campañas finales del informe
+!experiment/ml_prioritization/candidates/campaign_702000/
+!experiment/ml_prioritization/candidates/campaign_704000/
+!experiment/ml_prioritization/candidates/campaign_706000/
+!experiment/ml_prioritization/candidates/campaign_708000/
+!experiment/ml_prioritization/candidates/campaign_710000/
+!experiment/radamsa_baseline/payloads/campaign_410100/
+!experiment/radamsa_baseline/payloads/campaign_702000/
+!experiment/radamsa_baseline/payloads/campaign_704000/
+!experiment/radamsa_baseline/payloads/campaign_706000/
+!experiment/radamsa_baseline/payloads/campaign_708000/
+!experiment/radamsa_baseline/payloads/campaign_710000/
+!experiment/time_budget/b0_1050000/payloads/
+!experiment/time_budget/b0_1080000/payloads/
+!experiment/time_budget/b0_1110000/payloads/
+!experiment/time_budget/b0_1140000/payloads/
+!experiment/time_budget/b0_1170000/payloads/
+!experiment/time_budget/m1_1050000/payloads/
+!experiment/time_budget/m1_1080000/payloads/
+!experiment/time_budget/m1_1110000/payloads/
+!experiment/time_budget/m1_1140000/payloads/
+!experiment/time_budget/m1_1170000/payloads/
