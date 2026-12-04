@@ -9,3 +9,7 @@ experiment/ml_prioritization/candidates/campaign_*/
 experiment/radamsa_baseline/payloads/campaign_*/
 experiment/time_budget/*/payloads/
 experiment/coverage/*/html/
+experiment/campanas_en_desuso/**/payloads/
+experiment/campanas_en_desuso/**/candidates/
+experiment/campanas_en_desuso/**/candidates_legacy_flat/
+experiment/campanas_en_desuso/**/trained/*.joblib

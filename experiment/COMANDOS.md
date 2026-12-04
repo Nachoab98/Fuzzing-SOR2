@@ -39,7 +39,7 @@ python3 scripts/run_comparison.py \
   2>&1 | tee experiment/final_corrected_700000.log
 
 bash scripts/finalize_experiment.sh \
-  2>&1 | tee experiment/finalization_700000.log
+  2>&1 | tee experiment/finalization_final_700000.log
 ```
 
 El paso de semilla es 2.000; el comando genera 702000, 704000, 706000, 708000 y 710000. `finalize_experiment.sh` consolida la tabla y calcula cobertura para los diez brazos. Los CSV, resúmenes JSON, payloads y `coverage.info` quedan junto a cada campaña.
@@ -67,4 +67,4 @@ Este comando es de solo lectura: no compila programas ni ejecuta campañas. Comp
 
 ## Historial
 
-Las campañas 500100–500500, los pilotos temporales antiguos y el log de la corrida 500000 se conservan como historial. No son la evidencia final citada en el informe.
+Las campañas antiguas, los pilotos temporales, modelos y código legado se conservan en `experiment/campanas_en_desuso/`. No son la evidencia final citada en el informe. El log histórico de finalización se archivó porque mezclaba salidas antiguas; el comando de arriba crea un log nuevo si se repite el paso.

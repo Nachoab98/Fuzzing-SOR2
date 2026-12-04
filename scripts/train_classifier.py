@@ -54,11 +54,15 @@ def extract_features(payload, seed_size=0):
 
 
 def load_existing_reclassification():
-    path = ROOT / "experiment" / "balanced" / "asan_reclassification.json"
+    path = ROOT / "experiment" / "campanas_en_desuso" / "training" / "balanced" / "asan_reclassification.json"
     records = json.loads(path.read_text(encoding="utf-8"))
     rows = []
     for record in records:
-        payload_path = ROOT / record["payload"]
+        payload_ref = str(record["payload"])
+        old_prefix = "experiment/balanced/"
+        if payload_ref.startswith(old_prefix):
+            payload_ref = "experiment/campanas_en_desuso/training/balanced/" + payload_ref[len(old_prefix):]
+        payload_path = ROOT / payload_ref
         payload = payload_path.read_bytes()
         row = extract_features(payload, seed_size=0)
         row["label"] = 1 if record["category"] == "memory_error_confirmed" else 0

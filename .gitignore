@@ -39,3 +39,9 @@ experiment/time_budget/*/payloads/
 !experiment/time_budget/m1_1110000/payloads/
 !experiment/time_budget/m1_1140000/payloads/
 !experiment/time_budget/m1_1170000/payloads/
+
+# Material histórico archivado; los binarios se conservan localmente, pero no se versionan.
+experiment/campanas_en_desuso/**/payloads/
+experiment/campanas_en_desuso/**/candidates/
+experiment/campanas_en_desuso/**/candidates_legacy_flat/
+experiment/campanas_en_desuso/**/trained/*.joblib

@@ -94,7 +94,7 @@ def main():
     parser.add_argument("--candidates", type=int, default=2000)
     parser.add_argument("--execute", type=int, default=1000)
     parser.add_argument("--timeout", type=float, default=2.0)
-    parser.add_argument("--model", type=str, default="models/trained/random_forest.joblib")
+    parser.add_argument("--model", type=str, default="models/training_campaign/random_forest.joblib")
     parser.add_argument("--seed-dir", type=str, default="seeds")
     args = parser.parse_args()
 

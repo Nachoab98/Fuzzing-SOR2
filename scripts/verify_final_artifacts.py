@@ -271,7 +271,7 @@ def main():
                       "La evidencia de la corrección no corresponde al insert_fixed.c actual")
     for path in (
         "experiment/final_corrected_700000.log",
-        "experiment/finalization_700000.log",
+        "experiment/campanas_en_desuso/README.md",
         "experiment/comparison/comparison_plot.png",
         "experiment/comparison/architecture_b0_m1.png",
         "informe/TPFinal_SOR2_2026_2s_Ignacio_Aranda_Bao.docx",
